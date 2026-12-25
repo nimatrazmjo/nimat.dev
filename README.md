@@ -33,7 +33,7 @@ A premium, high-performance portfolio built with **Next.js 16**, **Tailwind CSS*
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/nimatrazmjo/v4.nimatrazmjo.dev.git
+   git clone https://github.com/nimatrazmjo/nimat.dev.git
    ```
 
 2. Install dependencies:
