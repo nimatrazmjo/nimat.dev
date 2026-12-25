@@ -1,0 +1,119 @@
+import type { Metadata } from "next";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
+import "./globals.css";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { CAPABILITIES, ROLE, YEARS_EXPERIENCE } from "@/config";
+
+// Display + body face. Headlines lean on 800; body sits at 400/500.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+// Accent face only: nav labels, eyebrows/badges, tag pills, meta labels.
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const SITE_URL = "https://nimat.dev";
+const SITE_TITLE = `Nimat Razmjo | ${ROLE}`;
+const SITE_DESCRIPTION =
+  `${ROLE} with ${YEARS_EXPERIENCE} years building and operating production web services end to end — ` +
+  "React and Next.js front ends, Python/FastAPI and Node.js backends, and AWS infrastructure. " +
+  "Available for consulting engagements.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: "%s | Nimat Razmjo",
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "Nimat Razmjo",
+    "Software Engineer",
+    ROLE,
+    "Software Consulting",
+    ...CAPABILITIES,
+  ],
+  authors: [{ name: "Nimat Razmjo", url: SITE_URL }],
+  creator: "Nimat Razmjo",
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: "Nimat Razmjo",
+    images: [
+      {
+        url: "/images/white-logo.svg",
+        width: 512,
+        height: 512,
+        alt: "Nimat Razmjo",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    creator: "@nimatrazmjo",
+    images: ["/images/white-logo.svg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Nimat Razmjo",
+  url: SITE_URL,
+  jobTitle: ROLE,
+  sameAs: [
+    "https://github.com/nimatrazmjo",
+    "https://linkedin.com/in/nimatrazmjo",
+    "https://twitter.com/nimatrazmjo",
+    "https://nimatrazmjo.substack.com",
+  ],
+  hasCredential: {
+    "@type": "EducationalOccupationalCredential",
+    name: "AWS Certified AI Practitioner (AIF-C01)",
+    credentialCategory: "certification",
+    recognizedBy: { "@type": "Organization", name: "Amazon Web Services" },
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "University of Pune",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body
+        className={`${inter.variable} ${plexMono.variable} antialiased selection:bg-primary selection:text-primary-foreground`}
+      >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <NuqsAdapter>{children}</NuqsAdapter>
+      </body>
+    </html>
+  );
+}
+
+

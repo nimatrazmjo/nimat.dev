@@ -22,7 +22,7 @@ const SITE_URL = "https://nimat.dev";
 const SITE_TITLE = `Nimat Razmjo | ${ROLE}`;
 const SITE_DESCRIPTION =
   `${ROLE} with ${YEARS_EXPERIENCE} years building and operating production web services end to end — ` +
-  "React and Next.js front ends, Python/FastAPI and Node.js backends, and AWS infrastructure. " +
+  "React and Next.js front ends, Python/FastAPI and Node.js backends, and the cloud infrastructure under them. " +
   "Available for consulting engagements.";
 
 export const metadata: Metadata = {

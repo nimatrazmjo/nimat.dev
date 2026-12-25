@@ -30,7 +30,7 @@ export function Hero() {
           <p className="text-lead mb-10 max-w-[560px] text-band-ink-muted">
             Nimat Razmjo — {ROLE} with {YEARS_EXPERIENCE} years building and operating
             production web services end to end: React and Next.js front ends, Python/FastAPI
-            and Node.js backends, and AWS infrastructure.
+            and Node.js backends, and the cloud infrastructure under them.
           </p>
 
           <div className="mb-12 flex flex-wrap items-center gap-3.5">
