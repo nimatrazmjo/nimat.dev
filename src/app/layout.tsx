@@ -18,7 +18,7 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
-const SITE_URL = "https://nimatrazmjo.dev";
+const SITE_URL = "https://nimat.dev";
 const SITE_TITLE = `Nimat Razmjo | ${ROLE}`;
 const SITE_DESCRIPTION =
   `${ROLE} with ${YEARS_EXPERIENCE} years building and operating production web services end to end — ` +
