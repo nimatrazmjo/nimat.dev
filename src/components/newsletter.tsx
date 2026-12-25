@@ -22,14 +22,14 @@ export function Newsletter() {
   };
 
   return (
-    <SectionBand id="newsletter" tone="light" inner="py-[112px] text-center">
+    <SectionBand id="newsletter" tone="base" inner="py-[112px] text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
         <SectionIntro
-          index="03"
+          index="04"
           eyebrow="Engineering Newsletter"
           title="Engineering insights, delivered to your inbox."
           lead={

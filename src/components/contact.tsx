@@ -63,7 +63,7 @@ export function Contact() {
     <SectionBand id="contact" tone="dark" texture inner="py-[112px]">
       <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-2">
         <div>
-          <Eyebrow index="04" className="mb-5">
+          <Eyebrow index="05" className="mb-5">
             Get in Touch
           </Eyebrow>
           <h2 className="text-display-md mb-[18px] text-band-ink">

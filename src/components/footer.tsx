@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { SectionBand } from "@/components/ui/section-band"
@@ -14,9 +15,10 @@ const socials = [
 ]
 
 const navLinks = [
-  { href: "#home", label: "Home" },
-  { href: "#articles", label: "Engineering Notes" },
-  { href: "#contact", label: "Get in Touch" },
+  { href: "/#home", label: "Home" },
+  { href: "/#articles", label: "Engineering Notes" },
+  { href: "/resources", label: "Resources" },
+  { href: "/#contact", label: "Get in Touch" },
 ]
 
 export function Footer() {
@@ -58,12 +60,12 @@ export function Footer() {
           <ul className="flex flex-col gap-2.5 text-[13px]">
             {navLinks.map(({ href, label }) => (
               <li key={href}>
-                <a
+                <Link
                   href={href}
                   className="!text-band-ink-muted transition-colors hover:!text-brand-ink"
                 >
                   {label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

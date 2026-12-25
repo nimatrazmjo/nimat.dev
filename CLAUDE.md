@@ -23,6 +23,10 @@ their respective files in this dir), normalizes each into the shared `ArticleTyp
 is individually caught so one failing source doesn't break the others. All action files use
 `"use server"` and `unstable_noStore()` to opt out of caching.
 
+**Learning resources** (`src/lib/resources.ts`): `/resources` and the home teaser read
+`resources.json` from the public `nimatrazmjo/learning-resources` repo, revalidated hourly. Edit
+resources there, not here. Set `RESOURCES_DATA_URL` to use other data locally.
+
 **Contact form** (`src/actions/contact.ts`): sends email via `nodemailer` using Gmail SMTP.
 Requires `GMAIL_USER` and `GMAIL_APP_PASSWORD` env vars (`.env`).
 
