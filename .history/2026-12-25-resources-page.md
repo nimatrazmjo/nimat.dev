@@ -12,8 +12,8 @@ Snapshots: `snapshots/2026-12-25-resources-page/`.
 - `src/components/resource-card.tsx`, `resources-teaser.tsx` — new. The teaser
   hides itself if data is unavailable or nothing is featured.
 - `src/app/page.tsx` — teaser between Articles and Newsletter.
-- `newsletter.tsx`, `contact.tsx` — renumbered; newsletter is now a `base` band
-  so tones still alternate.
+- `newsletter.tsx`, `contact.tsx` — number and tone come from `page.tsx`, so
+  sections stay in sequence whether or not the teaser shows.
 - `navbar.tsx`, `footer.tsx` — Resources link; section links are `/#id` so they
   work from any route; active item follows the route off the home page.
 - `src/app/globals.css` — no smooth scroll under reduced motion.

@@ -63,9 +63,11 @@ export default async function ResourcesPage() {
             the original authors.
           </p>
           <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-meta uppercase text-band-ink-muted">
-            <span>
-              Last reviewed <time dateTime={lastReviewed}>{reviewedLabel}</time>
-            </span>
+            {groups.length > 0 && (
+              <span>
+                Last reviewed <time dateTime={lastReviewed}>{reviewedLabel}</time>
+              </span>
+            )}
             <a href={RESOURCES_REPO_URL} target="_blank" rel="noopener noreferrer">
               View on GitHub<span className="sr-only"> (opens in new tab)</span>
             </a>
@@ -86,6 +88,19 @@ export default async function ResourcesPage() {
         </SectionBand>
 
         <SectionBand tone="light" inner="flex flex-col gap-20 py-[88px]">
+          {groups.length === 0 && (
+            <p className="text-lead max-w-[600px] text-band-ink-muted">
+              I&apos;m choosing the first picks now. Know a good one?{" "}
+              <a
+                href={`${RESOURCES_REPO_URL}/issues/new?template=suggest-resource.yml`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold"
+              >
+                Suggest a resource<span className="sr-only"> (opens in new tab)</span>
+              </a>
+            </p>
+          )}
           {groups.map((topic) => (
             <section key={topic.id} aria-labelledby={topic.id}>
               <h2 id={topic.id} className="text-display-md mb-8 scroll-mt-28 text-band-ink">

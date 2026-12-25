@@ -3,18 +3,10 @@ import { Button } from "@/components/ui/button"
 import { SectionBand } from "@/components/ui/section-band"
 import { SectionIntro } from "@/components/ui/section-intro"
 import { ResourceCard } from "@/components/resource-card"
-import { getResources, RESOURCES_REPO_URL } from "@/lib/resources"
+import { RESOURCES_REPO_URL } from "@/lib/resources"
+import type { Resource } from "@/types/resource.type"
 
-export async function ResourcesTeaser() {
-  const collection = await getResources().catch((error) => {
-    console.error("Error fetching learning resources:", error)
-    return null
-  })
-  const featured = collection?.resources.filter((resource) => resource.featured).slice(0, 3) ?? []
-
-  // Optional section: the home page must still render without it.
-  if (featured.length === 0) return null
-
+export function ResourcesTeaser({ featured }: { featured: Resource[] }) {
   return (
     <SectionBand id="resources" tone="light" inner="py-[112px] text-center">
       <SectionIntro

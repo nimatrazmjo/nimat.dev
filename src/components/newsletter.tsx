@@ -4,11 +4,11 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SectionBand } from "@/components/ui/section-band";
+import { SectionBand, type BandTone } from "@/components/ui/section-band";
 import { SectionIntro } from "@/components/ui/section-intro";
 import { CAPABILITIES } from "@/config";
 
-export function Newsletter() {
+export function Newsletter({ index, tone }: { index: string; tone: BandTone }) {
   const [email, setEmail] = useState("");
 
   const SUBSTACK_URL = "https://nimatrazmjo.substack.com";
@@ -22,14 +22,14 @@ export function Newsletter() {
   };
 
   return (
-    <SectionBand id="newsletter" tone="base" inner="py-[112px] text-center">
+    <SectionBand id="newsletter" tone={tone} inner="py-[112px] text-center">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
       >
         <SectionIntro
-          index="04"
+          index={index}
           eyebrow="Engineering Newsletter"
           title="Engineering insights, delivered to your inbox."
           lead={

@@ -63,3 +63,14 @@ export async function getResources(): Promise<ResourceCollection> {
     resources: data.resources,
   };
 }
+
+/** Up to three home-page picks. Empty on failure, so home still renders. */
+export async function getFeaturedResources(): Promise<Resource[]> {
+  try {
+    const { resources } = await getResources();
+    return resources.filter((resource) => resource.featured).slice(0, 3);
+  } catch (error) {
+    console.error("Error fetching learning resources:", error);
+    return [];
+  }
+}
