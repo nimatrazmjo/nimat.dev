@@ -1,48 +1,38 @@
-# Sprint Contract — <FID>: <feature name>
+# Sprint Contract — F006: Test suite and CI
 
-Feature: <FID> — <name>
-Phase: <phase number + name>
-Depends on: <FIDs that must be COMPLETE **and merged to main** first, or "none">
-Date: <YYYY-MM-DD>
-
-> The Planner fills this before the Maker builds. Copy this template per feature. Nothing is
-> built until the contract exists and its acceptance maps to concrete checks. For a vague
-> feature: "interview me until you could write this contract yourself — at most six
-> questions, no code." Write it read-only (plan mode, where the tool has one).
+Feature: F006 — Test suite and CI
+Phase: 02 — Safety net
+Depends on: none
+Date: 2026-12-30
 
 ## 1. Scope & Acceptance Criteria
-- [ ] <acceptance item 1> — <the exact check/evidence that proves it>
-- [ ] <acceptance item 2> — <check/evidence>
-- [ ] <acceptance item 3> — <check/evidence>
-- [ ] Boundary invariants: obeys `rules/layer-boundaries.md` (check-architecture passes).
-- [ ] Edge/error cases from §2 covered by tests.
-- [ ] E2E: the primary user flow passes end-to-end (or "N/A — not user-facing" with why).
-- [ ] No regressions: the FULL verify (typecheck + lint + full tests + check-architecture +
-      e2e) passes with zero errors.
+- [ ] One command runs the full suite — `npm test`; in the Test row and B002 closed on `chore/harness-tests`, because
+      the Commands table is harness machinery.
+- [ ] `getResources` — `tests/unit/resources.test.ts`
+- [ ] `fetchAllBlogs` — `tests/unit/articles.test.ts`, through the real parser of each source
+- [ ] e2e on fixed data — `tests/e2e/site.test.ts`
+- [ ] CI on every pull request — `.github/workflows/ci.yml`
+- [ ] For F008: `getGuides`, `getGuide` and `resolveGuideUrl` — `tests/unit/guides.test.ts`
 
 ## 2. Edge cases & failure paths (from `verification/edge-cases.md`)
-List each applicable category and the concrete test that covers it; mark the rest N/A with a
-word on why. An unconsidered applicable category is an incomplete contract.
-- <category> -> <test that covers it>
-- <category> -> <test>
-- N/A: <categories that don't apply and why>
+- Empty: no resources, no guides, no articles -> unit tests
+- Malformed: wrong shapes, non-JSON, a wrong date, unsafe links and slugs -> unit tests
+- Not found: unknown guide -> unit and e2e; a listed guide without a file -> unit
+- Downstream failure: an error status, one source down, all sources down -> unit tests
+- N/A: concurrency, stale writes and permissions; the site is read-only here. The contact form isn't in scope.
 
 ## 3. E2E scenario(s)
-<the user flow(s) an e2e test will drive through the real stack, incl. the error/edge flow
-(e.g. unauthorized, not-found, empty). Or "N/A — not user-facing" + reason.>
+Build and start the real site on `tests/e2e/fixtures`, then request `/`, `/resources`, a guide, an unknown guide and the sitemap.
 
 ## 4. Plan (thinnest vertical slice)
-<the smallest demonstrable steps, in order>
+Vitest -> unit tests -> e2e -> CI -> the Commands rows, in a second pull request.
 
 ## 5. Out of scope (parked, not built)
-<anything tempting that belongs to a later feature/phase — record it, don't build it>
+Lint debt (F007), the contact form (B004), tests in a browser.
 
 ## 6. Budget & fit
-- Expected diff: <N files, ~L lines> · modules it may touch: <paths>
-- Neighbors matched: <2–3 existing files whose conventions this follows>
-- New dependency / abstraction / config surface: <none — or each one + the acceptance item
-  that needs it>
-- Over budget? <no — or the reason. The Evaluator reads it under rubric criterion 1.>
+- New dependency: `vitest` (dev only), approved by Nimat.
 
 ## 7. Risks
-<what could break; the edge/error paths the Checker should probe>
+- The build still asks the real article feeds. A failing feed is caught, and no e2e check depends on one.
+- The e2e replaces the build in `.next`.

@@ -20,6 +20,13 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-30 — F006 Test suite and CI — in review
+Evidence:
+  - `npm test` -> 40 passed: `getResources`, `getFeaturedResources`, `getGuides`, `getGuide`, `resolveGuideUrl`, `fetchAllBlogs`
+  - `npm run test:e2e` -> 5 passed, on a real build with fixed data: `/`, `/resources`, a guide, an unknown guide, the sitemap
+  - 12 bugs put into the code on purpose, one at a time: each turns `npm test` red
+  - edge cases: empty, malformed and non-JSON data, unsafe links, an error status, one and all article sources down
+
 ## 2026-12-30 — F008 Guide pages — merged, in review until tests exist (F006)
 PR: #2, merged as `45f6c4e`   CI: Vercel build green
 Evidence, with `GUIDES_BASE_URL` on a local copy of the guides:
