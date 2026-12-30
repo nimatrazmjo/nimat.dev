@@ -1,14 +1,14 @@
 # CURRENT TASK
 
-**Feature**: F009 — Redesign of all pages
+**Feature**: F007 — Clear the lint debt and turn Lint on
 **Phase**: 02 — Safety net
 **Depends on**: F006
-**Status**: IN REVIEW
+**Status**: NOT STARTED
 
 ## Exact next step
-Nimat approved the design on 2026-12-30. Fix what the Checker finds on pull request #9, then ask Nimat to merge it: the merge
-puts the design live.
+Ask Nimat what comes first: F007, or the tools section and the new resource topics, which are being designed. For F007: write the
+sprint contract, then type the feed data in `src/actions/articles/{articles,medium,substack}.ts` instead of `any`.
 
 ## Acceptance
-F009 in `phases/PHASE-02-NEXT.md`. No sprint contract: Nimat ordered the redesign directly, and
-`verification/sprint-contract.md` is still the one of F006.
+The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed
+`verification/sprint-contract.md`.

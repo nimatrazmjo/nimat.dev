@@ -4,7 +4,7 @@ All features across all phases, with permanent ids and status. This is the sourc
 for **scope**. Statuses: `NOT STARTED` · `IN PROGRESS` · `BLOCKED` · `IN REVIEW` ·
 `COMPLETE` · `DEPRECATED`.
 
-**Progress**: 7 / 9 COMPLETE (78%)
+**Progress**: 8 / 9 COMPLETE (89%)
 
 **`deps:`** lists the features that must be `COMPLETE` **and merged to `main`** first, not merely passed on a
 branch. A later phase starts only when the completion criteria of the current one pass.
@@ -20,7 +20,7 @@ branch. A later phase starts only when the completion criteria of the current on
 - [x] **F008** — Guides at `/resources/guides/<slug>` — `deps: F005`, learning-resources F005 — `COMPLETE`
 - [x] **F006** — Test suite and CI — `deps: none` — `COMPLETE`
 - [ ] **F007** — Clear the lint debt and turn Lint on — `deps: F006` — `NOT STARTED`
-- [ ] **F009** — Redesign of all pages — `deps: F006` — `IN REVIEW`
+- [x] **F009** — Redesign of all pages — `deps: F006` — `COMPLETE`
 
 ## Build order
-F009 → F007
+F007

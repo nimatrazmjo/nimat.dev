@@ -32,15 +32,15 @@
 - [x] A new guide shows up without a deploy.
 
 ## F009 — Redesign of all pages
-**Status**: IN REVIEW
+**Status**: COMPLETE
 **Depends on**: F006
 
 ### Acceptance criteria
-- [ ] Home, `/resources`, guide pages, navbar, footer and the 404 share one design system, built on the tokens in `globals.css`.
-- [ ] Every claim was already on the site; routes, metadata, forms, paging and revalidation behave as before.
-- [ ] WCAG 2.2 AA: measured contrast, visible focus, keyboard, reduced motion. No sideways scroll at 320px.
-- [ ] No new runtime dependency, and the F006 tests pass unmodified.
-- [ ] Nimat approved the design from screenshots or a preview.
+- [x] Home, `/resources`, guide pages, navbar, footer and the 404 share one design system, built on the tokens in `globals.css`.
+- [x] Every claim was already on the site; routes, metadata, forms, paging and revalidation behave as before.
+- [x] WCAG 2.2 AA: measured contrast, visible focus, keyboard, reduced motion. No sideways scroll at 320px.
+- [x] No new runtime dependency, and the F006 tests pass unmodified.
+- [x] Nimat approved the design from screenshots or a preview.
 
 ## Phase completion criteria
 Every feature above is `COMPLETE` with evidence, and `sh .harness/scripts/verify.sh` is green.
