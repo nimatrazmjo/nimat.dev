@@ -1,21 +1,27 @@
 import type { Metadata } from "next";
-import { Inter, IBM_Plex_Mono } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next, National_Park } from "next/font/google";
 import "./globals.css";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import { CAPABILITIES, ROLE, YEARS_EXPERIENCE } from "@/config";
 
-// Display + body face. Headlines lean on 800; body sits at 400/500.
-const inter = Inter({
-  variable: "--font-inter",
+// Headings and controls. Drawn after routed park signs, whose strokes have the round ends of
+// engraved control-panel lettering.
+const nationalPark = National_Park({
+  variable: "--font-national-park",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
 });
 
-// Accent face only: nav labels, eyebrows/badges, tag pills, meta labels.
-const plexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
+// Running text.
+const atkinson = Atkinson_Hyperlegible_Next({
+  variable: "--font-atkinson",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+});
+
+// Code in guides only, so it isn't preloaded.
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
+  variable: "--font-atkinson-mono",
+  subsets: ["latin"],
+  preload: false,
 });
 
 const SITE_URL = "https://nimat.dev";
@@ -104,7 +110,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${plexMono.variable} antialiased selection:bg-primary selection:text-primary-foreground`}
+        className={`${nationalPark.variable} ${atkinson.variable} ${atkinsonMono.variable} antialiased`}
       >
         <script
           type="application/ld+json"
@@ -115,5 +121,3 @@ export default function RootLayout({
     </html>
   );
 }
-
-

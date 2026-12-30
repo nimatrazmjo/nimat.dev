@@ -1,292 +1,179 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 
-/* Site is light-only; keep dark: as inert class-strategy so it never
-   follows OS prefers-color-scheme (no .dark class is ever applied).
-   Section-level darkness is handled by <SectionBand tone="dark">, which
-   flips band tokens rather than toggling Tailwind's dark variant. */
-@custom-variant dark (&:is(.dark *));
-
-/* Any descendant of a dark band. Lets shared components (Button, Eyebrow,
-   StatDisplay, Card) carry their own on-dark treatment instead of each
-   section re-styling them. */
-@custom-variant on-dark (&:is([data-band="dark"] *));
-
+/*
+ * The site is drawn as a control-room mimic panel: the painted wall diagram that shows operators how
+ * a plant flows. Seafoam is the panel, enamel is the page, and the thick lines carry meaning:
+ *   blue (flow-in)  what comes into a system
+ *   ink             what Nimat built or changed
+ *   red (flow-out)  what comes out
+ * Don't use blue or red for anything else, or the diagrams stop being readable.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
-  --font-mono: var(--font-plex-mono);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
+  --color-*: initial;
+  --color-panel: var(--panel);
+  --color-panel-seam: var(--panel-seam);
+  --color-enamel: var(--enamel);
+  --color-ink: var(--ink);
+  --color-flow-in: var(--flow-in);
+  --color-flow-out: var(--flow-out);
+  --color-lamp: var(--lamp);
 
-  /* Accent token — one hue, many jobs (status dot, nav state, links,
-     numbered eyebrows, project card rule). */
-  --color-brand: var(--brand-accent);
-  --color-brand-ink: var(--brand-accent-ink);
+  /* Text and rules on the current band; the ink band redefines them below. */
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-rule: var(--rule);
 
-  /* Band tokens — section backgrounds and their on-band text. */
-  --color-band-base: var(--band-base);
-  --color-band-light: var(--band-light);
-  --color-band-dark: var(--band-dark);
-  --color-band-ink: var(--band-ink);
-  --color-band-ink-muted: var(--band-ink-muted);
-  --color-band-ink-faint: var(--band-ink-faint);
-  --color-band-rule: var(--band-rule);
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-national-park);
+  --font-mono: var(--font-atkinson-mono);
 
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-  --radius-2xl: calc(var(--radius) + 8px);
-  --radius-3xl: calc(var(--radius) + 12px);
-  --radius-4xl: calc(var(--radius) + 16px);
+  /* One radius, for things you can press or type in and for diagram blocks. Bands stay square. */
+  --radius-*: initial;
+  --radius-block: 5px;
 
-  /* Display type scale — sans, bold, tight. Paired size/line-height so
-     headlines stay one confident face across sections. */
-  --text-display-xl: clamp(44px, 6.2vw, 76px);
-  --text-display-xl--line-height: 0.98;
-  --text-display-xl--letter-spacing: -0.03em;
-  --text-display-xl--font-weight: 800;
-
-  --text-display-lg: clamp(34px, 4.4vw, 52px);
-  --text-display-lg--line-height: 1.02;
-  --text-display-lg--letter-spacing: -0.025em;
-  --text-display-lg--font-weight: 800;
-
-  --text-display-md: clamp(28px, 3.4vw, 40px);
-  --text-display-md--line-height: 1.06;
-  --text-display-md--letter-spacing: -0.02em;
-  --text-display-md--font-weight: 800;
-
-  --text-display-sm: clamp(20px, 2vw, 24px);
+  /* The names are registered with tailwind-merge in lib/utils.ts. */
+  --text-display-xl: clamp(2.5rem, 6.2vw, 5.75rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2.25rem, 4.6vw, 4rem);
+  --text-display-lg--line-height: 1.04;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.75rem, 3vw, 2.5rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-sm: clamp(1.25rem, 1.7vw, 1.5rem);
   --text-display-sm--line-height: 1.2;
-  --text-display-sm--letter-spacing: -0.015em;
-  --text-display-sm--font-weight: 700;
-
-  /* Stat numerals — display scale, no card. */
-  --text-stat: clamp(46px, 5.6vw, 68px);
-  --text-stat--line-height: 0.9;
-  --text-stat--letter-spacing: -0.04em;
-  --text-stat--font-weight: 800;
-
-  /* Body */
-  --text-lead: 1.0625rem;
-  --text-lead--line-height: 1.65;
-
-  /* Mono meta — eyebrows, tag pills, small labels. */
-  --text-meta: 0.6875rem;
-  --text-meta--line-height: 1.2;
-  --text-meta--letter-spacing: 0.12em;
-
-  --animate-shimmer: shimmer 2s linear infinite;
-  @keyframes shimmer {
-    from {
-      background-position: 0 0;
-    }
-    to {
-      background-position: -200% 0;
-    }
-  }
-
-  --animate-pulse-dot: pulse-dot 1.6s ease-in-out infinite;
-  @keyframes pulse-dot {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.25;
-    }
-  }
-
-  --animate-caret: caret 1.05s step-end infinite;
-  @keyframes caret {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
+  --text-display-sm--letter-spacing: -0.005em;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.55;
+  --text-meta: 0.9375rem;
+  --text-meta--line-height: 1.45;
 }
 
 :root {
-  /* Section bands */
-  --band-base: oklch(98.4% 0.003 240);
-  --band-light: oklch(100% 0 0);
-  --band-dark: oklch(23% 0.028 250);
+  --panel: #b9d6c8;
+  --panel-seam: #9dc0af;
+  --enamel: #f5f8f5;
+  --ink: #0c3328;
+  --flow-in: #1b4fc4;
+  --flow-out: #c42d14;
+  --lamp: #ffc833;
 
-  --background: var(--band-base);
-  --foreground: oklch(17% 0.012 240);
-  --card: oklch(100% 0 0);
-  --card-foreground: oklch(17% 0.012 240);
-  --popover: oklch(100% 0 0);
-  --popover-foreground: oklch(17% 0.012 240);
-  --primary: oklch(19% 0.01 240);
-  --primary-foreground: oklch(98% 0.003 240);
-  --secondary: oklch(96% 0.004 240);
-  --secondary-foreground: oklch(19% 0.01 240);
-  --muted: oklch(96% 0.004 240);
-  --muted-foreground: oklch(50% 0.01 240);
-  --accent: oklch(96% 0.004 240);
-  --accent-foreground: oklch(19% 0.01 240);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(90% 0.006 240);
-  --input: oklch(88% 0.006 240);
-  --ring: var(--brand-accent-ink);
-  --radius: 0.75rem;
-
-  /* Brand accent — the single hue. `-ink` is the AA-safe variant for text
-     on light bands; the raw value is for dots, rules and on-dark text. */
-  --brand-accent: #00d4ff;
-  --brand-accent-ink: oklch(46% 0.13 222);
-  --brand-accent-ink-hover: oklch(38% 0.14 222);
-  --brand-accent-on-dark: oklch(82% 0.13 200);
-  --text-faint: oklch(58% 0.008 240);
-
-  /* On-band text, light default. Dark bands override these in place, so
-     `text-band-ink` etc. resolve correctly inside either tone. */
-  --band-ink: var(--foreground);
-  --band-ink-muted: var(--muted-foreground);
-  --band-ink-faint: var(--text-faint);
-  --band-rule: var(--border);
+  /* Measured: text 12.9:1 on enamel, 8.9:1 on panel; muted 7.1:1 and 4.9:1. */
+  --text: var(--ink);
+  --text-muted: #3b5a4f;
+  --rule: #c5d6cc;
+  /* Label on a button filled with the text colour. */
+  --on-text: var(--enamel);
 }
 
-[data-band="dark"] {
-  --band-ink: oklch(97% 0.006 240);
-  --band-ink-muted: oklch(74% 0.015 240);
-  /* Measured on --band-dark (#131e2a): ink 15.5:1, muted 7.3:1, faint 4.65:1.
-     62% is the lowest that clears AA for the 11px mono meta labels. */
-  --band-ink-faint: oklch(62% 0.02 240);
-  --band-rule: oklch(100% 0 0 / 0.12);
-  --brand-accent-ink: var(--brand-accent-on-dark);
-  --brand-accent-ink-hover: oklch(90% 0.1 200);
+/* Measured on ink: text 12.9:1, muted 7.6:1. */
+[data-tone="ink"] {
+  --text: var(--enamel);
+  --text-muted: #a9c7ba;
+  --rule: #2d5548;
+  --on-text: var(--ink);
 }
 
 @layer base {
   html {
-    scroll-behavior: smooth;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-  }
-  * {
-    @apply border-border outline-ring/50;
+    /* Anchors jump. A smooth scroll to a later section passes the article loader, which then grows
+       the page and pushes the target away. The padding is the height of the sticky header. */
+    scroll-padding-top: 76px;
   }
   body {
-    @apply bg-background text-foreground selection:bg-primary/10 selection:text-primary;
-    /* Inter character variants — inert under the previous face, live now. */
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    font-synthesis-weight: none;
+    background: var(--enamel);
+    color: var(--text);
+    font-family: var(--font-atkinson);
+    font-size: 1.0625rem;
+    line-height: 1.6;
   }
-  /* Links are an accent job. */
-  a {
-    color: var(--brand-accent-ink);
-  }
-  a:hover {
-    color: var(--brand-accent-ink-hover);
+  ::selection {
+    background: var(--ink);
+    color: var(--enamel);
   }
   h1,
   h2,
-  h3,
-  h4 {
-    font-family: var(--font-sans);
+  h3 {
+    font-family: var(--font-national-park);
+    font-weight: 700;
     text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  :is(h2, h3)[id] {
+    scroll-margin-top: 1.5rem;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@layer utilities {
-  /* --- Accent jobs ------------------------------------------------------ */
-
-  /* Status dot (hero "available" badge). */
-  .brand-dot {
-    background: var(--brand-accent);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--brand-accent) 22%, transparent);
+@layer components {
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 0.12s;
+  }
+  .link:hover {
+    text-decoration-thickness: 4px;
   }
 
-  /* 2-3px accent rule — project card left border, band edges. Saturates on
-     hover; the hover state lives here so the class stays one atomic job. */
-  .brand-rule-left {
-    border-left: 3px solid color-mix(in oklch, var(--brand-accent) 55%, transparent);
-    transition: border-left-color 0.25s ease;
+  /* Runs a diagram's first and last line off the window. The band has to clip its overflow. */
+  @media (width >= 64rem) {
+    .flow-bleed-start::before,
+    .flow-bleed-end::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: 100vw;
+      background: currentColor;
+    }
   }
-  .brand-rule-left:hover,
-  a:hover .brand-rule-left {
-    border-left-color: var(--brand-accent);
+  .flow-bleed-start::before {
+    right: 100%;
   }
-  .brand-underline {
-    border-bottom: 2px solid var(--brand-accent);
-  }
-
-  .brand-chip {
-    color: var(--brand-accent-ink);
-    background: color-mix(in oklch, var(--brand-accent) 12%, var(--band-light));
-  }
-  [data-band="dark"] .brand-chip {
-    background: color-mix(in oklch, var(--brand-accent) 16%, transparent);
+  .flow-bleed-end::after {
+    left: 100%;
   }
 
-  .brand-icon-tile {
-    color: var(--brand-accent-ink);
-    background: color-mix(in oklch, var(--brand-accent) 16%, var(--band-light));
+  /* The page's one entrance: the line runs through the system once, on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-run {
+      animation: flow-run-down 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s backwards;
+    }
+    @media (width >= 64rem) {
+      .flow-run {
+        animation-name: flow-run-across;
+      }
+    }
   }
-  [data-band="dark"] .brand-icon-tile {
-    background: color-mix(in oklch, var(--brand-accent) 18%, transparent);
-  }
+}
 
-  .brand-tint-panel {
-    background: color-mix(in oklch, var(--brand-accent) 6%, var(--band-light));
-  }
+/* Paints the panel on to the right edge of the window without adding scroll width. */
+@utility bleed-right {
+  border-image: conic-gradient(var(--panel) 0 0) fill 0 / 0 / 0 100vw 0 0;
+}
 
-  /* --- Motif ------------------------------------------------------------ */
-
-  /* Faint echo of the hero response block: a fine engineering grid.
-     Reused as background texture on dark bands. */
-  .motif-grid {
-    background-image:
-      linear-gradient(to right, var(--band-rule) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--band-rule) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black, transparent 78%);
+@keyframes flow-run-down {
+  from {
+    clip-path: inset(0 -100vw 100% -100vw);
   }
-
-  .motif-glow {
-    background: radial-gradient(
-      ellipse 60% 50% at 50% 0%,
-      color-mix(in oklch, var(--brand-accent) 14%, transparent),
-      transparent 70%
-    );
+  to {
+    clip-path: inset(0 -100vw 0 -100vw);
   }
-
-  .card-hover {
-    transition:
-      box-shadow 0.25s ease,
-      transform 0.25s ease,
-      border-color 0.25s ease;
+}
+@keyframes flow-run-across {
+  from {
+    clip-path: inset(0 100% 0 -100vw);
   }
-  /* Leaves the inline-start edge alone so .brand-rule-left keeps the accent. */
-  .card-hover:hover {
-    box-shadow: 0 12px 30px oklch(20% 0.01 240 / 0.08);
-    transform: translateY(-3px);
-    border-block-color: oklch(80% 0.02 222);
-    border-inline-end-color: oklch(80% 0.02 222);
+  to {
+    clip-path: inset(0 -100vw 0 -100vw);
   }
 }
