@@ -1,20 +1,20 @@
-import { Fragment } from "react"
 import { Button } from "@/components/ui/button"
 import { SectionBand } from "@/components/ui/section-band"
 import { CalendarButton } from "@/components/calendar-button"
 import { AVAILABILITY, ROLE, YEARS_EXPERIENCE } from "@/config"
 import { cn } from "@/lib/utils"
 
-const layers = [
-  { name: "Front end", tools: "React, Next.js" },
-  { name: "Backend", tools: "Python/FastAPI, Node.js" },
-  { name: "Cloud infrastructure", tools: "AWS, Kubernetes, Terraform" },
+const stages = [
+  { name: "Build", tools: "Django, FastAPI, Airflow, React" },
+  { name: "Deliver", tools: "Docker, Terraform, GitHub Actions" },
+  { name: "Operate", tools: "Azure, AWS, Kubernetes" },
 ]
 
 /** A straight run of line: down on small screens, across from `lg`. */
 function Run({ className }: { className?: string }) {
   return (
     <div
+      aria-hidden="true"
       className={cn(
         "relative mx-auto h-9 w-(--flow-width) bg-current lg:mx-0 lg:h-(--flow-width) lg:w-auto lg:min-w-10 lg:flex-1",
         className
@@ -38,8 +38,8 @@ export function Hero() {
         <div className="mt-7 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:items-end">
           <p className="text-lead max-w-[58ch] lg:col-span-7">
             I&apos;m Nimat Razmjo, a {ROLE} with {YEARS_EXPERIENCE} years of experience. I work
-            across React and Next.js front ends, Python/FastAPI and Node.js backends, and the cloud
-            infrastructure under them.
+            with Azure, AWS and Kubernetes, and build the Python services, data pipelines and React
+            front ends that run on them.
           </p>
           <div className="lg:col-span-5 lg:justify-self-end">
             <p className="mb-4 flex items-center gap-3 font-display font-semibold">
@@ -59,21 +59,23 @@ export function Hero() {
         </div>
       </div>
 
-      {/* The sentence above, drawn. */}
-      <div
-        aria-hidden="true"
-        className="flow-run mt-12 flex flex-col [--flow-width:12px] lg:mt-0 lg:flex-row lg:items-center"
-      >
+      {/* The headline, drawn: code comes in on the left, a running service goes out on the right. */}
+      <div className="flow-run mt-12 flex flex-col [--flow-width:12px] lg:mt-0 lg:flex-row lg:items-center">
         <Run className="flow-bleed-start h-6 text-flow-in lg:min-w-0 lg:flex-none" />
-        {layers.map(({ name, tools }, i) => (
-          <Fragment key={name}>
-            {i > 0 && <Run className="text-ink" />}
-            <div className="rounded-block bg-ink px-6 py-5 text-enamel lg:flex-[3] lg:px-8 lg:py-9">
-              <div className="text-display-sm font-display font-bold">{name}</div>
-              <div className="text-meta mt-1 text-panel">{tools}</div>
-            </div>
-          </Fragment>
-        ))}
+        <ol className="flex flex-col lg:flex-1 lg:flex-row">
+          {stages.map(({ name, tools }, i) => (
+            <li
+              key={name}
+              className="flex flex-col group lg:flex-[4] lg:flex-row lg:items-center lg:first:flex-[3]"
+            >
+              {i > 0 && <Run className="text-ink" />}
+              <div className="rounded-block bg-ink px-6 py-5 text-enamel lg:w-3/4 lg:px-8 lg:group-first:w-full lg:py-9">
+                <p className="text-display-sm font-display font-bold">{name}</p>
+                <p className="text-meta mt-1 text-panel">{tools}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
         <Run className="flow-bleed-end h-14 text-flow-out lg:min-w-0 lg:flex-none" />
       </div>
     </SectionBand>
