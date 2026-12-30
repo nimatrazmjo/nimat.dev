@@ -29,9 +29,12 @@ Evidence, from the running site in headless Chrome:
   - contrast: text at least 4.89:1, diagram lines at least 3.62:1 (Checker)
   - search, paging, newsletter, calendar link, contact form states, canonicals, JSON-LD, sitemap and revalidate as on `main` (Checker)
   - home page JavaScript 164 KB, was 209 KB (Checker)
-  - article feeds down: a message with a link, also with `?q=`; focus in the newsletter field stays in view while articles load
+  - article feeds down: a message with a link, also with `?q=`; focus in the newsletter field stays in view while articles load,
+    and nothing jumps when the focus is further down and out of view
   - Nimat approved the design on 2026-12-30
-Evaluator round 1: acceptance=2 correctness=2 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 3.5, REVISE; its findings are fixed
+Evaluator round 1: acceptance=2 correctness=2 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 3.5, REVISE
+Evaluator round 2 (`ad3a8b2`): acceptance=4 correctness=2 boundaries=5 modularity=5 evidence=5 simplicity=4 => avg 4.2, REVISE: the
+  focus fix made the page jump when the focus was out of view; fixed
 
 ## 2026-12-30 — F006 Test suite and CI — COMPLETE
 PR: #6 and #7, merged as `96d7e04` and `ff1bc7b`   CI: green, unit and e2e rows ran

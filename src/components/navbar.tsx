@@ -61,8 +61,8 @@ export function Navbar() {
       onClick={() => setIsOpen(false)}
       aria-current={active !== item.id ? undefined : pathname === item.href ? "page" : "true"}
       className={cn(
-        "flex min-h-11 items-center underline decoration-transparent decoration-3 underline-offset-8 transition-colors hover:decoration-ink",
-        active === item.id && "decoration-ink"
+        "flex min-h-11 items-center decoration-3 underline-offset-8 hover:underline",
+        active === item.id && "underline"
       )}
     >
       {item.name}

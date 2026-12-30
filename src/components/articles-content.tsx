@@ -36,13 +36,15 @@ export function ArticlesContent({ initialArticles, totalPages }: ArticlesContent
       const nextPage = page + 1
       const result = await fetchAllBlogs({ page: nextPage })
 
-      // New articles push everything below them down. Remember where the focus was, to keep it in view.
+      // New articles push everything below them down. If the focus is there and in view, keep it in view.
       const element = document.activeElement
       const isBelow =
         element &&
         loaderRef.current &&
         loaderRef.current.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING
-      focusBelow.current = isBelow ? { element, top: element.getBoundingClientRect().top } : null
+      const box = isBelow ? element.getBoundingClientRect() : null
+      const isInView = box && box.bottom > 0 && box.top < window.innerHeight
+      focusBelow.current = element && isInView ? { element, top: box.top } : null
 
       setArticles(prev => [...prev, ...result.articles])
       setPage(nextPage)
