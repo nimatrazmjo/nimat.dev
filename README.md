@@ -1,13 +1,11 @@
-# Nimat Razmjo - Lead Software Engineer Portfolio
+# Nimat Razmjo - Senior DevOps Engineer Portfolio
 
-A premium, high-performance portfolio built with **Next.js 16**, **Tailwind CSS**, and **Framer Motion**. This project showcases 12+ years of experience in lead software engineering, focusing on scalable systems, cloud-native architecture, and high-traffic APIs.
+A premium, high-performance portfolio built with **Next.js 16** and **Tailwind CSS**. This project showcases 12+ years of experience in software and DevOps engineering, focusing on scalable systems, cloud-native architecture, and high-traffic APIs.
 
 ## 🚀 Tech Stack
 
 - **Framework**: Next.js 16 (App Router)
-- **Styling**: Tailwind CSS 4 with Glassmorphism
-- **Animations**: Framer Motion for high-end micro-interactions
-- **Icons**: Lucide React
+- **Styling**: Tailwind CSS 4, tokens in `src/app/globals.css`, CSS-only motion
 - **Dynamic Routing**: `nuqs` for search-param state management
 - **Email/Newsletter**: Substack integration
 - **Scheduling**: Google Calendar Appointments integration
@@ -16,9 +14,9 @@ A premium, high-performance portfolio built with **Next.js 16**, **Tailwind CSS*
 ## ✨ Key Features
 
 - **Scalable Architecture**: Built using modern React patterns and server-side rendering for maximum performance.
-- **Premium UI/UX**: Custom glassmorphism design system with dark mode support and entrance animations.
+- **Mimic-panel design**: Each project is drawn as the system it describes (`src/components/ui/flow-diagram.tsx`).
 - **Newsletter Integration**: Custom-styled signup form that redirects to Substack for audience building and monetization.
-- **Appointment Booking**: Integrated "Book a Meeting" system with custom-engineered buttons and pulse animations.
+- **Appointment Booking**: Integrated "Book a Meeting" system in the hero and navigation.
 - **Engineering Notes**: A dynamic blog/article section with advanced filtering.
 - **Mobile First**: Fully responsive design with a high-end mobile navigation experience.
 
@@ -58,7 +56,7 @@ A premium, high-performance portfolio built with **Next.js 16**, **Tailwind CSS*
 ## 📁 Project Structure
 
 - `src/app`: Next.js App Router pages and global styles.
-- `src/components`: Reusable UI components (Navbar, Hero, Stats, Articles, etc.).
+- `src/components`: Reusable UI components (Navbar, Hero, Projects, Articles, etc.).
 - `src/actions`: Server-side logic for contact forms and integrations.
 - `public/images`: Optimized assets including SVG logos and themes.
 

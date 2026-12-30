@@ -2,60 +2,35 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * Full-bleed section background. The band itself carries the transition
- * between sections — no dividers, no shadows at the seams.
+ * Full-width band that owns the page's one content column.
  *
- * `tone` sets the background and, via `data-band`, flips the on-band text
- * tokens (`--band-ink`, `--brand-accent-ink`, …) for everything inside, so
- * shared components adapt without per-section overrides.
- *
- * All page width is owned here (`inner`), not by a wrapper around the page.
- *
- * `texture` lays the `.motif-grid` echo of the hero response block behind the
- * band, full-bleed and below the content.
+ *   panel   seafoam, where a page starts and where it asks for something
+ *   enamel  reading surface
+ *   ink     footer; flips the text tokens through `data-tone`
  */
 const tones = {
-  base: "bg-band-base",
-  light: "bg-band-light",
-  dark: "bg-band-dark",
+  panel: "bg-panel",
+  enamel: "bg-enamel",
+  ink: "bg-ink",
 } as const
 
-export type BandTone = keyof typeof tones
-
-type BandElement = "section" | "header" | "footer" | "div"
-
 function SectionBand({
-  tone = "base",
+  tone = "enamel",
   as: Tag = "section",
   className,
   inner,
-  texture = false,
   children,
   ...props
 }: Omit<React.ComponentProps<"section">, "as"> & {
-  tone?: BandTone
-  as?: BandElement
-  /** Extra classes for the centered inner column. */
+  tone?: keyof typeof tones
+  as?: "section" | "header" | "footer"
+  /** Extra classes for the content column. */
   inner?: string
-  /** Lay the shared grid motif behind the band. */
-  texture?: boolean
 }) {
-  const Band = Tag as React.ElementType
-
   return (
-    <Band
-      data-band={tone}
-      data-slot="section-band"
-      className={cn("relative text-band-ink", tones[tone], className)}
-      {...props}
-    >
-      {texture && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 motif-grid" />
-      )}
-      <div className={cn("relative mx-auto max-w-[1180px] px-5 sm:px-8 lg:px-14", inner)}>
-        {children}
-      </div>
-    </Band>
+    <Tag data-tone={tone} className={cn("text-text", tones[tone], className)} {...props}>
+      <div className={cn("mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-12", inner)}>{children}</div>
+    </Tag>
   )
 }
 

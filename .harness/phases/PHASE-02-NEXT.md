@@ -32,7 +32,7 @@
 - [x] A new guide shows up without a deploy.
 
 ## F009 — Redesign of all pages
-**Status**: IN PROGRESS
+**Status**: IN REVIEW
 **Depends on**: F006
 
 ### Acceptance criteria

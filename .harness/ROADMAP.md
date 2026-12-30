@@ -20,7 +20,7 @@ branch. A later phase starts only when the completion criteria of the current on
 - [x] **F008** — Guides at `/resources/guides/<slug>` — `deps: F005`, learning-resources F005 — `COMPLETE`
 - [x] **F006** — Test suite and CI — `deps: none` — `COMPLETE`
 - [ ] **F007** — Clear the lint debt and turn Lint on — `deps: F006` — `NOT STARTED`
-- [ ] **F009** — Redesign of all pages — `deps: F006` — `IN PROGRESS`
+- [ ] **F009** — Redesign of all pages — `deps: F006` — `IN REVIEW`
 
 ## Build order
 F009 → F007

@@ -8,12 +8,12 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
 (id | opened | feature | description | what would unblock it)
 B001 | 2026-12-30 | F007 | Lint is off: `npm run lint` has 7 errors (6 no-explicit-any, 1 prefer-const) in src/actions/articles/{articles,medium,substack}.ts. Nimat: don't fix now | F007
 B004 | 2026-12-30 | F003 | src/actions/contact.ts puts name, email and message into the HTML mail unescaped | escape them, with a test
-B005 | 2026-12-30 | - | AGENTS.md and CLAUDE.md are stale: they name next-themes/ThemeProvider and unstable_noStore, which the code doesn't use | correct both files
 ```
 
 ## Resolved
 ```
 (id | resolved | how)
+B005 | 2026-12-30 | AGENTS.md and CLAUDE.md describe the redesigned site (F009)
 B002 | 2026-12-30 | Vitest for unit tests and e2e, and CI on every pull request (F006)
 B003 | 2026-12-30 | Hashnode's API needs a paid plan now; `hash-node.ts` reads the blog's RSS feed instead
 ```
