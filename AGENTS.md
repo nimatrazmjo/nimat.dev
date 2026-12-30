@@ -44,3 +44,10 @@ merges class names (clsx + tailwind-merge).
 
 **URL state**: `nuqs` (`NuqsAdapter` wraps the app in `src/app/layout.tsx`) for search-param-backed
 UI state (e.g. articles pagination/filtering).
+
+# AGENTS.md
+
+This repo's operating contract is [`.harness/AGENTS.md`](.harness/AGENTS.md). Read it before you do
+anything: it applies to every task and overrides your defaults.
+
+Pointer only. Change the contract there, never here.

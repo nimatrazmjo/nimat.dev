@@ -1,0 +1,27 @@
+---
+name: harness-record
+description: Record a verified harness feature — evidence, tracking files, commit, push, PR and the review loop. Runs only when the user asks.
+disable-model-invocation: true
+allowed-tools: Read, Edit, Grep, Glob, Bash(git status *), Bash(git diff *), Bash(git add *), Bash(git commit *), Bash(git push -u origin *), Bash(gh pr list *), Bash(gh pr view *), Bash(gh pr create *), Bash(gh pr checks *)
+effort: medium
+metadata:
+  internal: true
+---
+
+# Harness record — evidence, state, PR (rule 8)
+
+Precondition: `/harness-verify` printed `Verdict: PASS` for this FID REQUIRED_PASSES times in
+a row. Otherwise stop and say so.
+
+1. Add a `.harness/CHANGELOG.md` entry from its template: commands + results, full suite, e2e,
+   edge cases, the evaluator's score line. Not `COMPLETE` and not its `Proof:` line yet: step 6. Binary evidence goes in `.harness/evidence/<FID>/`.
+2. Run `SESSION-CHECKLIST.md` → Session-completion protocol. The Stop hook blocks while the
+   tracking files are stale.
+3. Commit (`rules/conventions.md` → Git). Git's pre-commit hook re-runs the full suite.
+4. `loops/pr-review-loop.md`: push, open or reuse the PR (body = `.harness/reviews/<FID>-PR.md`),
+   run `/code-review`, then the `simplicity-reviewer` subagent. Fix findings as the Maker and
+   repeat, up to MAX_PR_ROUNDS.
+5. Clean + CI green: `loops/pr-review-loop.md` → Merge.
+6. After the merge, once `main` is green, in one commit: `COMPLETE` in `ROADMAP.md`, the phase file and the entry's heading, and the
+   line `Proof: <FID> PASS` in that entry. The git gate wants them together.
+7. Tell the user to `/clear` before the next feature: a feature boundary is a context boundary.
