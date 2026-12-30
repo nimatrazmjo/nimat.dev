@@ -20,8 +20,8 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-30 — F009 Redesign of all pages — in review
-Branch: `feat/F009`   PR: #9   CI: green
+## 2026-12-30 — F009 Redesign of all pages — COMPLETE
+PR: #9, merged as `d2c39bd`   CI: green
 Evidence, from the running site in headless Chrome:
   - `sh .harness/scripts/verify.sh` -> Typecheck, Test (full suite), Check boundaries and E2E ok; Lint n/a (B001). No test file changed
   - `/`, `/resources`, a guide and the 404 at 320, 390, 768, 1024, 1440 and 1920px: no sideways scroll, also with WCAG 1.4.12 text
@@ -35,6 +35,9 @@ Evidence, from the running site in headless Chrome:
 Evaluator round 1: acceptance=2 correctness=2 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 3.5, REVISE
 Evaluator round 2 (`ad3a8b2`): acceptance=4 correctness=2 boundaries=5 modularity=5 evidence=5 simplicity=4 => avg 4.2, REVISE: the
   focus fix made the page jump when the focus was out of view; fixed
+Evaluator round 3 (`67dda71`): acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=5 simplicity=4 => avg 4.7, PASS
+Proof: F009 PASS
+Notes: no automated test covers scroll and focus while articles load. In forced colours the hero line and the legend swatches vanish.
 
 ## 2026-12-30 — F006 Test suite and CI — COMPLETE
 PR: #6 and #7, merged as `96d7e04` and `ff1bc7b`   CI: green, unit and e2e rows ran

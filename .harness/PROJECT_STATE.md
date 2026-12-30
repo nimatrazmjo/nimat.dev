@@ -5,13 +5,13 @@
 
 ## Where we are
 - **Phase**: Phase 02 — Safety net
-- **Active feature**: F009 — Redesign of all pages (IN REVIEW)
-- **Overall progress**: 7 / 9 features COMPLETE (78%), five of them adopted, not built under the loop
+- **Active feature**: F007 — Clear the lint debt and turn Lint on (NOT STARTED)
+- **Overall progress**: 8 / 9 features COMPLETE (89%), five of them adopted, not built under the loop
 
 ## Last verified
 - **Date**: 2026-12-30
 - **Checks**: Typecheck, Test (full suite), Check boundaries and E2E ok; Lint skipped (B001)
-- **Git**: branch `main`, commit `ff1bc7b`
+- **Git**: branch `main`, commit `d2c39bd`
 
 ## Open blockers
 B001 lint debt. The rest is smaller: `BLOCKERS.md`.
