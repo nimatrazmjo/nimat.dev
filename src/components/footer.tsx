@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { SectionBand } from "@/components/ui/section-band"
+import { LogoMark } from "@/components/logo-mark"
 import { SubscribeForm } from "@/components/subscribe-form"
 import { AVAILABILITY, ROLE } from "@/config"
 
@@ -24,8 +25,11 @@ export function Footer({ newsletter = true }: { newsletter?: boolean }) {
   return (
     <SectionBand as="footer" tone="ink" inner="grid gap-x-12 gap-y-10 py-14 lg:grid-cols-12 lg:py-20">
       <div className="lg:col-span-6">
-        <p className="text-display-md font-display font-bold">Nimat Razmjo</p>
-        <p className="mt-2 text-text-muted">
+        <p className="text-display-md flex items-center gap-4 font-display font-bold">
+          <LogoMark className="h-[1.2em]" />
+          Nimat Razmjo
+        </p>
+        <p className="mt-3 text-text-muted">
           {ROLE}. {AVAILABILITY}.
         </p>
         {newsletter && (

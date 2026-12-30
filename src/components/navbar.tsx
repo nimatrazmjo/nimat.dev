@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { SectionBand } from "@/components/ui/section-band"
+import { LogoMark } from "@/components/logo-mark"
 import { CalendarButton } from "./calendar-button"
 
 const navItems = [
@@ -77,8 +78,9 @@ export function Navbar() {
     >
       <Link
         href="/#home"
-        className="flex min-h-11 items-center font-display text-[1.375rem] font-bold tracking-tight whitespace-nowrap"
+        className="flex min-h-11 items-center gap-3 font-display text-[1.375rem] font-bold tracking-tight whitespace-nowrap"
       >
+        <LogoMark className="h-8" />
         Nimat Razmjo
       </Link>
 
