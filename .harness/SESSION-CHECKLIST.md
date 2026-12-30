@@ -26,10 +26,10 @@ Typecheck to seconds: they run while you work.
 | Typecheck | `npx --no-install tsc --noEmit` |
 | Lint | n/a (off since adoption: `npm run lint` has 7 old errors, B001 in BLOCKERS.md) |
 | Fix lint | n/a |
-| Test (one file) | n/a (no tests yet, B002) |
-| Test (full suite) | n/a (no tests yet, B002) |
+| Test (one file) | `npm test -- <path>` |
+| Test (full suite) | `npm test` |
 | Check boundaries | `sh scripts/check-architecture.sh` |
-| E2E | n/a (no runner yet, B002) |
+| E2E | `npm run test:e2e` (replaces the build in `.next`; needs network for the fonts and articles) |
 | Verify baseline | `npm run build && sh .harness/scripts/verify.sh` |
 | Run in parallel | n/a (put yes in backticks to run the rows at once: only if they share no database, port or file and none needs another's output; Ctrl-C doesn't stop them) |
 | Progress % | see `scripts/SCRIPTS.md` → progress-counter |
