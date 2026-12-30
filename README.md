@@ -1,6 +1,6 @@
-# Nimat Razmjo - Lead Software Engineer Portfolio
+# Nimat Razmjo - Senior DevOps Engineer Portfolio
 
-A premium, high-performance portfolio built with **Next.js 16** and **Tailwind CSS**. This project showcases 12+ years of experience in lead software engineering, focusing on scalable systems, cloud-native architecture, and high-traffic APIs.
+A premium, high-performance portfolio built with **Next.js 16** and **Tailwind CSS**. This project showcases 12+ years of experience in software and DevOps engineering, focusing on scalable systems, cloud-native architecture, and high-traffic APIs.
 
 ## 🚀 Tech Stack
 
