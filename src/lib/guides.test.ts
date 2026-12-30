@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getGuide, getGuides, resolveGuideUrl } from "@/lib/guides";
-import { stubFetch } from "./stub-fetch";
+import { stubFetch } from "@/lib/testing/stub-fetch";
 
 const guide = {
   slug: "demo-guide",
@@ -26,6 +26,7 @@ describe("getGuides", () => {
     ["null", null],
     ["no list", {}],
     ["a slug that leaves the folder", { guides: [{ ...guide, slug: "../secret" }] }],
+    ["a slug with a path after it", { guides: [{ ...guide, slug: "demo/../x" }] }],
     ["a wrong date", { guides: [{ ...guide, updated: "today" }] }],
     ["a repo without https", { guides: [{ ...guide, repo: "javascript:alert(1)" }] }],
     ["a missing title", { guides: [{ ...guide, title: undefined }] }],
