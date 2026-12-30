@@ -1,13 +1,12 @@
 # CURRENT TASK
 
-**Feature**: F007 — Clear the lint debt and turn Lint on
+**Feature**: F010 — Tools section, resource topics and a shorter article list
 **Phase**: 02 — Safety net
-**Depends on**: F006
-**Status**: NOT STARTED
+**Depends on**: F009; learning-resources F006
+**Status**: IN REVIEW
 
 ## Exact next step
-Ask Nimat what comes first: F007, or the tools section and the new resource topics, which are being designed. For F007: write the
-sprint contract, then type the feed data in `src/actions/articles/{articles,medium,substack}.ts` instead of `any`.
+Get the independent review, then Nimat's yes on the wording. Merge learning-resources F006 first, then this. F007 is next.
 
 ## Acceptance
 The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed

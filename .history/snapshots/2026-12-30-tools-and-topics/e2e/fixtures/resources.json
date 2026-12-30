@@ -1,0 +1,21 @@
+{
+  "lastReviewed": "2026-01-15",
+  "topics": [
+    { "id": "devops", "title": "DevOps Fixture" },
+    { "id": "empty", "title": "Topic Without Resources" }
+  ],
+  "resources": [
+    {
+      "id": "fixture-course",
+      "title": "Fixture Course",
+      "url": "https://example.com/course",
+      "author": "Fixture Author",
+      "topic": "devops",
+      "type": "course",
+      "level": "beginner",
+      "cost": "free",
+      "why": "The fixture reason.",
+      "featured": true
+    }
+  ]
+}

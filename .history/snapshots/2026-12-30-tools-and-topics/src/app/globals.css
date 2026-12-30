@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/*
+ * The site is drawn as a control-room mimic panel: the painted wall diagram that shows operators how
+ * a plant flows. Seafoam is the panel, enamel is the page, and the thick lines carry meaning:
+ *   blue (flow-in)  what comes into a system
+ *   ink             what Nimat built or changed
+ *   red (flow-out)  what comes out
+ * Don't use blue or red for anything else, or the diagrams stop being readable. The one exception:
+ * a red border on a form error.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-panel: var(--panel);
+  --color-panel-seam: var(--panel-seam);
+  --color-enamel: var(--enamel);
+  --color-ink: var(--ink);
+  --color-flow-in: var(--flow-in);
+  --color-flow-out: var(--flow-out);
+  --color-lamp: var(--lamp);
+
+  /* Text and rules on the current band; the ink band redefines them below. */
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-rule: var(--rule);
+
+  --font-sans: var(--font-atkinson);
+  --font-display: var(--font-national-park);
+  --font-mono: var(--font-atkinson-mono);
+
+  /* One radius, for things you can press or type in and for diagram blocks. Bands stay square. */
+  --radius-*: initial;
+  --radius-block: 5px;
+
+  /* The names are registered with tailwind-merge in lib/utils.ts. */
+  --text-display-xl: clamp(2.5rem, 6.2vw, 5.75rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2.25rem, 4.6vw, 4rem);
+  --text-display-lg--line-height: 1.04;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.75rem, 3vw, 2.5rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-sm: clamp(1.25rem, 1.7vw, 1.5rem);
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.005em;
+  --text-lead: 1.1875rem;
+  --text-lead--line-height: 1.55;
+  --text-meta: 0.9375rem;
+  --text-meta--line-height: 1.45;
+}
+
+:root {
+  --panel: #b9d6c8;
+  --panel-seam: #9dc0af;
+  --enamel: #f5f8f5;
+  --ink: #0c3328;
+  --flow-in: #1b4fc4;
+  --flow-out: #c42d14;
+  --lamp: #ffc833;
+
+  /* Measured: text 12.9:1 on enamel, 8.9:1 on panel; muted 7.1:1 and 4.9:1. */
+  --text: var(--ink);
+  --text-muted: #3b5a4f;
+  --rule: #c5d6cc;
+  /* Label on a button filled with the text colour. */
+  --on-text: var(--enamel);
+}
+
+/* Measured on ink: text 12.9:1, muted 7.6:1. */
+[data-tone="ink"] {
+  --text: var(--enamel);
+  --text-muted: #a9c7ba;
+  --rule: #2d5548;
+  --on-text: var(--ink);
+}
+
+@layer base {
+  html {
+    /* Anchors jump. A smooth scroll to a later section passes the article loader, which then grows
+       the page and pushes the target away. The padding is the height of the sticky header. */
+    scroll-padding-top: 76px;
+  }
+  body {
+    background: var(--enamel);
+    color: var(--text);
+    font-family: var(--font-atkinson);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  /* The lamp yellow, because it shows on every band, ink included. */
+  ::selection {
+    background: var(--lamp);
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-national-park);
+    font-weight: 700;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  :is(h2, h3)[id] {
+    scroll-margin-top: 1.5rem;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 0.12s;
+  }
+  .link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  /* Runs a diagram's first and last line off the window. The band has to clip its overflow. */
+  @media (width >= 64rem) {
+    .flow-bleed-start::before,
+    .flow-bleed-end::after {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      width: 100vw;
+      background: currentColor;
+    }
+  }
+  .flow-bleed-start::before {
+    right: 100%;
+  }
+  .flow-bleed-end::after {
+    left: 100%;
+  }
+
+  /* The page's one entrance: the line runs through the system once, on load. */
+  @media (prefers-reduced-motion: no-preference) {
+    .flow-run {
+      animation: flow-run-down 1.1s cubic-bezier(0.6, 0, 0.3, 1) 0.15s backwards;
+    }
+    @media (width >= 64rem) {
+      .flow-run {
+        animation-name: flow-run-across;
+      }
+    }
+  }
+}
+
+/* Paints the panel on to the right edge of the window without adding scroll width. */
+@utility bleed-right {
+  border-image: conic-gradient(var(--panel) 0 0) fill 0 / 0 / 0 100vw 0 0;
+}
+
+@keyframes flow-run-down {
+  from {
+    clip-path: inset(0 -100vw 100% -100vw);
+  }
+  to {
+    clip-path: inset(0 -100vw 0 -100vw);
+  }
+}
+@keyframes flow-run-across {
+  from {
+    clip-path: inset(0 100% 0 -100vw);
+  }
+  to {
+    clip-path: inset(0 -100vw 0 -100vw);
+  }
+}

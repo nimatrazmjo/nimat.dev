@@ -73,7 +73,7 @@ export function Navbar() {
     <SectionBand
       as="header"
       tone="panel"
-      className="sticky top-0 z-50 border-b-2 border-panel-seam"
+      className="sticky top-0 z-50 border-b border-panel-seam"
       inner="flex h-[74px] items-center justify-between gap-6"
     >
       <Link
@@ -104,7 +104,7 @@ export function Navbar() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b-2 border-panel-seam bg-panel px-5 pt-2 pb-6 font-display text-xl font-semibold sm:px-8 lg:hidden"
+        className="absolute inset-x-0 top-full border-b border-panel-seam bg-panel px-5 pt-2 pb-6 font-display text-xl font-semibold sm:px-8 lg:hidden"
       >
         {links}
         <CalendarButton className="mt-4 w-full" />

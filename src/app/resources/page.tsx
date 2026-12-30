@@ -13,7 +13,10 @@ export const revalidate = 3600;
 
 const TITLE = "Learning Resources";
 const DESCRIPTION =
-  "Courses, books, docs and repos that helped Nimat Razmjo learn AI engineering, DevOps, cloud and full-stack development.";
+  "Guides, courses, books and docs that help with AI engineering, DevOps and how to learn, collected by Nimat Razmjo.";
+
+/** Easiest first. */
+const LEVELS = ["beginner", "intermediate", "advanced"];
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -45,7 +48,9 @@ export default async function ResourcesPage() {
   const groups = topics
     .map((topic) => ({
       ...topic,
-      items: resources.filter((resource) => resource.topic === topic.id),
+      items: resources
+        .filter((resource) => resource.topic === topic.id)
+        .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)),
     }))
     .filter((topic) => topic.items.length > 0);
 
@@ -61,10 +66,10 @@ export default async function ResourcesPage() {
       <Navbar />
       <main>
         <SectionBand tone="panel" inner="pt-14 pb-14 lg:pt-24 lg:pb-20">
-          <h1 className="text-display-lg">What I learn from</h1>
+          <h1 className="text-display-lg">AI, DevOps, and how to learn them</h1>
           <p className="text-lead mt-5 max-w-[58ch]">
-            Courses, books, docs and repos that helped me, with a note on why. All credit goes to
-            the original authors.
+            Guides to tools I built, and the courses, books and docs that helped me, with a note on
+            why. All credit goes to the original authors.
           </p>
           <p className="mt-5 flex flex-wrap items-center gap-x-8">
             <a
@@ -77,7 +82,8 @@ export default async function ResourcesPage() {
             </a>
             {groups.length > 0 && (
               <span className="text-text-muted">
-                Last reviewed <time dateTime={lastReviewed}>{reviewedLabel}</time>
+                Last reviewed <time dateTime={lastReviewed}>{reviewedLabel}</time>. Easiest first
+                in each topic.
               </span>
             )}
           </p>
@@ -108,7 +114,7 @@ export default async function ResourcesPage() {
                   {guides.map((guide) => (
                     <li
                       key={guide.slug}
-                      className="relative border-t-2 border-rule py-6 hover:border-text"
+                      className="relative border-t border-rule py-6 hover:border-text"
                     >
                       <h3 className="text-display-sm">
                         <Link
@@ -119,6 +125,14 @@ export default async function ResourcesPage() {
                         </Link>
                       </h3>
                       <p className="mt-2 max-w-[62ch] text-text-muted">{guide.description}</p>
+                      <a
+                        href={guide.repo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link relative z-10 mt-2 inline-flex min-h-11 items-center"
+                      >
+                        {guide.repo.split("/").pop()} on GitHub<span className="sr-only"> (opens in new tab)</span>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -127,7 +141,7 @@ export default async function ResourcesPage() {
           )}
           {groups.map((topic) => (
             <section key={topic.id} aria-labelledby={topic.id}>
-              <SplitSection id={topic.id} title={topic.title}>
+              <SplitSection id={topic.id} title={topic.title} lead={topic.scope}>
                 <ResourceList resources={topic.items} />
               </SplitSection>
             </section>
@@ -135,8 +149,9 @@ export default async function ResourcesPage() {
           {groups.length === 0 && (
             <section aria-labelledby="picks">
               <SplitSection id="picks" title="Courses, books and docs">
-                <p className="text-lead border-t-2 border-rule pt-7">
-                  I&apos;m choosing the first picks now. Know a good one?{" "}
+                <p className="text-lead border-t border-rule pt-7">
+                  I&apos;m choosing the first picks now, in AI engineering, DevOps and how to learn. Know a
+                  good one?{" "}
                   <a
                     href={`${RESOURCES_REPO_URL}/issues/new?template=suggest-resource.yml`}
                     target="_blank"

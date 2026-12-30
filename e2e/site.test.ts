@@ -117,13 +117,24 @@ it("shows the featured resource on the home page", async () => {
   expect(body).toContain("Fixture Course");
 });
 
-it("lists resources by topic, and the guides", async () => {
+it("links the guide and the repo of each tool on the home page", async () => {
+  const { body } = await open("/");
+  for (const tool of ["agent-skills-kit", "harness-bootstrap"]) {
+    expect(body).toContain(`href="/resources/guides/${tool}"`);
+    expect(body).toContain(`href="https://github.com/nimatrazmjo/${tool}"`);
+  }
+});
+
+it("lists resources by topic, easiest first, and the guides", async () => {
   const { status, body } = await open("/resources");
   expect(status).toBe(200);
   expect(body).toContain("DevOps Fixture");
+  expect(body).toContain("The fixture scope.");
   expect(body).toContain("The fixture reason.");
+  expect(body.indexOf("Fixture Course")).toBeLessThan(body.indexOf("Fixture Hard Book"));
   expect(body).toContain('href="https://example.com/course"');
   expect(body).toContain('href="/resources/guides/demo-guide"');
+  expect(body).toContain('href="https://github.com/example/demo-repo"');
   expect(body).not.toContain("Topic Without Resources");
 });
 

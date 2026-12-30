@@ -47,8 +47,8 @@ const down = () => new Response("down", { status: 503 });
 /** An error status with a readable body: the status alone has to count as a failure. */
 const errorWith = (source: () => Response) => () => new Response(source().body, { status: 503 });
 const sources = { "substack.com": substack, "medium.com": medium, "hashnode.dev": hashnode };
-const titles = async (options?: Parameters<typeof fetchAllBlogs>[0]) =>
-  (await fetchAllBlogs(options)).articles.map(({ title }) => title);
+const titles = async () =>
+  (await fetchAllBlogs()).map(({ title }) => title);
 
 const NEWEST_FIRST = ["Substack post", "Hashnode & <b>post</b>", "Medium post"];
 
@@ -66,7 +66,7 @@ describe("fetchAllBlogs", () => {
 
   it("reads each field of the Hashnode feed", async () => {
     stubFetch(sources);
-    const { articles } = await fetchAllBlogs();
+    const articles = await fetchAllBlogs();
     expect(articles.find(({ source }) => source === "hashnode")).toMatchObject({
       id: "hash-post",
       title: "Hashnode & <b>post</b>",
@@ -80,7 +80,7 @@ describe("fetchAllBlogs", () => {
 
   it("reads each field of the Substack feed", async () => {
     stubFetch(sources);
-    const { articles } = await fetchAllBlogs();
+    const articles = await fetchAllBlogs();
     expect(articles.find(({ source }) => source === "substack")).toEqual({
       id: "sub-post",
       title: "Substack post",
@@ -98,7 +98,7 @@ describe("fetchAllBlogs", () => {
 
   it("reads each field of the Medium feed", async () => {
     stubFetch(sources);
-    const { articles } = await fetchAllBlogs();
+    const articles = await fetchAllBlogs();
     expect(articles.find(({ source }) => source === "medium")).toEqual({
       id: "medium-post",
       title: "Medium post",
@@ -114,15 +114,6 @@ describe("fetchAllBlogs", () => {
     });
   });
 
-  it("splits the articles into pages", async () => {
-    stubFetch(sources);
-    expect((await fetchAllBlogs({ pageSize: 2 })).totalPages).toBe(2);
-    expect(await titles({ pageSize: 2, page: 1 })).toEqual(NEWEST_FIRST.slice(0, 2));
-    expect(await titles({ pageSize: 2, page: 2 })).toEqual(NEWEST_FIRST.slice(2));
-    expect(await titles({ pageSize: 2, page: 3 })).toEqual([]);
-    expect(await titles({ pageSize: 2, page: 0 })).toEqual(NEWEST_FIRST.slice(0, 2));
-  });
-
   it.each([
     ["substack.com", errorWith(substack), NEWEST_FIRST[0]],
     ["hashnode.dev", errorWith(hashnode), NEWEST_FIRST[1]],
@@ -136,6 +127,6 @@ describe("fetchAllBlogs", () => {
 
   it("returns an empty list when every source fails", async () => {
     stubFetch({ "": down });
-    expect(await fetchAllBlogs()).toEqual({ articles: [], totalPages: 0 });
+    expect(await fetchAllBlogs()).toEqual([]);
   });
 });

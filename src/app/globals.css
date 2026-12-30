@@ -53,7 +53,7 @@
 
 :root {
   --panel: #b9d6c8;
-  --panel-seam: #9dc0af;
+  --panel-seam: #789e8b;
   --enamel: #f5f8f5;
   --ink: #0c3328;
   --flow-in: #1b4fc4;
@@ -63,7 +63,7 @@
   /* Measured: text 12.9:1 on enamel, 8.9:1 on panel; muted 7.1:1 and 4.9:1. */
   --text: var(--ink);
   --text-muted: #3b5a4f;
-  --rule: #c5d6cc;
+  --rule: #a9c2b5;
   /* Label on a button filled with the text colour. */
   --on-text: var(--enamel);
 }
@@ -72,14 +72,13 @@
 [data-tone="ink"] {
   --text: var(--enamel);
   --text-muted: #a9c7ba;
-  --rule: #2d5548;
+  --rule: #4c7767;
   --on-text: var(--ink);
 }
 
 @layer base {
   html {
-    /* Anchors jump. A smooth scroll to a later section passes the article loader, which then grows
-       the page and pushes the target away. The padding is the height of the sticky header. */
+    /* The height of the sticky header, for anchors. */
     scroll-padding-top: 76px;
   }
   body {

@@ -1,10 +1,22 @@
 {
   "lastReviewed": "2026-01-15",
   "topics": [
-    { "id": "devops", "title": "DevOps Fixture" },
+    { "id": "devops", "title": "DevOps Fixture", "scope": "The fixture scope." },
     { "id": "empty", "title": "Topic Without Resources" }
   ],
   "resources": [
+    {
+      "id": "fixture-hard-book",
+      "title": "Fixture Hard Book",
+      "url": "https://example.com/book",
+      "author": "Fixture Author",
+      "topic": "devops",
+      "type": "book",
+      "level": "advanced",
+      "cost": "paid",
+      "why": "The second reason.",
+      "featured": false
+    },
     {
       "id": "fixture-course",
       "title": "Fixture Course",

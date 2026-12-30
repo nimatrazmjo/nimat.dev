@@ -128,7 +128,7 @@ export function Projects() {
       <ol>
         {projects.map((project) => (
           <li key={project.title} className="grid lg:grid-cols-12">
-            <div className="pb-7 lg:col-span-5 lg:border-t-2 lg:border-rule lg:py-12 lg:pr-12">
+            <div className="pb-7 lg:col-span-5 lg:border-t lg:border-rule lg:py-12 lg:pr-12">
               <h3 className="text-display-sm">{project.title}</h3>
               <p className="text-meta mt-1 text-text-muted">{project.role}</p>
               <p className="mt-4 max-w-[60ch]">{project.description}</p>

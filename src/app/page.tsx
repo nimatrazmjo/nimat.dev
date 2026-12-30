@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/navbar";
 import { Hero } from "@/components/hero";
 import { Projects } from "@/components/projects";
+import { Tools } from "@/components/tools";
 import { Footer } from "@/components/footer";
 import { Contact } from "@/components/contact";
 import { ResourcesTeaser } from "@/components/resources-teaser";
@@ -15,8 +16,8 @@ import { Suspense } from "react";
 export const revalidate = 3600;
 
 export default async function Home() {
-  const [{ articles, totalPages }, featured] = await Promise.all([
-    fetchAllBlogs({ page: 1 }),
+  const [articles, featured] = await Promise.all([
+    fetchAllBlogs(),
     getFeaturedResources(),
   ]);
 
@@ -26,10 +27,11 @@ export default async function Home() {
       <main>
         <Hero />
         <Projects />
+        <Tools />
         <SectionBand id="articles" inner="py-20 lg:py-28">
           {/* The search reads the URL, so it renders in the browser; until then the list is static. */}
           <Suspense fallback={<ArticlesLayout articles={articles} />}>
-            <ArticlesContent initialArticles={articles} totalPages={totalPages} />
+            <ArticlesContent articles={articles} />
           </Suspense>
         </SectionBand>
         {featured.length > 0 && <ResourcesTeaser featured={featured} />}
