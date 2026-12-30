@@ -5,7 +5,7 @@
 
 ## Where we are
 - **Phase**: Phase 02 — Safety net
-- **Active feature**: F009 — Redesign of all pages (IN PROGRESS)
+- **Active feature**: F009 — Redesign of all pages (IN REVIEW)
 - **Overall progress**: 7 / 9 features COMPLETE (78%), five of them adopted, not built under the loop
 
 ## Last verified
