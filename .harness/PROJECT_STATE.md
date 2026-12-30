@@ -11,7 +11,7 @@
 ## Last verified
 - **Date**: 2026-12-30
 - **Checks**: Typecheck ok, Check boundaries ok; Lint, Test (full suite), E2E skipped (n/a, see BLOCKERS.md). `npm run build` ok
-- **Git**: branch `feat/F008`
+- **Git**: branch `main`, commit `45f6c4e`
 
 ## Open blockers
 B001 lint debt, B002 no tests. The rest is smaller: `BLOCKERS.md`.
@@ -19,4 +19,5 @@ B001 lint debt, B002 no tests. The rest is smaller: `BLOCKERS.md`.
 ## Notes for the next agent
 - With no tests, the pre-commit gate checks almost nothing. Run `verify.sh` yourself.
 - Every edit pass also needs an entry and snapshots in `.history/` (`.history/README.md`).
-- F008 was built before F006, on Nimat's decision, so it has no automated tests.
+- F008 was built before F006, on Nimat's decision, so it has no automated tests. It is live; mark it
+  `COMPLETE` together with F006.

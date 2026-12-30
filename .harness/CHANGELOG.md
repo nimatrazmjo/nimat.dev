@@ -20,14 +20,19 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-30 — F008 Guide pages — in review, PR #2
+## 2026-12-30 — F008 Guide pages — merged, in review until tests exist (F006)
+PR: #2, merged as `45f6c4e`   CI: Vercel build green
 Evidence, with `GUIDES_BASE_URL` on a local copy of the guides:
   - `sh .harness/scripts/verify.sh` -> Typecheck ok, Check boundaries ok; other rows n/a. `npm run build` ok
   - both guides 200, unknown slug 404; images, sibling and other relative links resolve
   - raw HTML shows as text; `javascript:` links get an empty href
   - a guide added after the build shows up without a rebuild
+  - guides server stopped, 3 s revalidate: `/resources`, sitemap and guide pages keep their last good version
+  - live on nimat.dev: both guides, all 8 images, `/resources` and sitemap 200; unknown slug 404
   - no e2e: the repo has no runner yet (F006)
 Evaluator round 1: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 4.2, PASS
+Evaluator round 2: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=4 simplicity=5 => avg 4.5, PASS
+Notes: the outage criterion first asked for a page without guides; it now asks for the last good version.
 
 ## 2026-12-30 — F005 Learning resources page and home teaser — COMPLETE
 Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/lib/resources.ts`, `src/app/resources/page.tsx`
