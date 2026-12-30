@@ -6,7 +6,7 @@
 **Status**: IN REVIEW
 
 ## Exact next step
-Merge learning-resources F005 first, then review and merge the `feat/F008` pull request. Then F006: agree on the test runner with Nimat.
+Merge the `feat/F008` pull request (learning-resources F005 is merged). Then F006: agree on the test runner with Nimat.
 
 ## Acceptance
 The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed
