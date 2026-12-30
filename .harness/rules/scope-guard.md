@@ -8,6 +8,7 @@ until the previous phase's completion criteria pass.
 ## Current phase: Phase 02 — Safety net
 
 ### In scope (current phase only)
+- F008 — Guide pages (cross-repo: the content is learning-resources F005)
 - F006 — Test suite and CI
 - F007 — Clear the lint debt and turn Lint on
 

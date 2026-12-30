@@ -20,5 +20,16 @@
 - [ ] The Lint row runs `npm run lint`, and B001 is closed.
 - [ ] Articles behave as before: the F006 tests pass.
 
+## F008 — Guide pages
+**Status**: IN REVIEW
+**Depends on**: F005; learning-resources F005 merged first, or the build fails on the missing index
+
+### Acceptance criteria
+- [ ] `/resources/guides/<slug>` renders the Markdown of each guide in the index; an unknown slug is a 404.
+- [ ] Relative images, links between guides and other relative links resolve. Raw HTML isn't rendered.
+- [ ] `/resources` lists the guides, also with no resources, and still renders when the index is down.
+- [ ] Canonical URL and metadata per guide; the sitemap lists each one.
+- [ ] A new guide shows up without a deploy.
+
 ## Phase completion criteria
 Every feature above is `COMPLETE` with evidence, and `sh .harness/scripts/verify.sh` is green.

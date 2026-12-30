@@ -1,13 +1,12 @@
 # CURRENT TASK
 
-**Feature**: F006 — Test suite and CI
+**Feature**: F008 — Guide pages
 **Phase**: 02 — Safety net
-**Depends on**: none
-**Status**: NOT STARTED
+**Depends on**: F005, learning-resources F005
+**Status**: IN REVIEW
 
 ## Exact next step
-Agree on the test runner with Nimat (a new dependency), then write the sprint contract. First test:
-`getResources` in `src/lib/resources.ts` rejects data with a wrong shape.
+Merge learning-resources F005 first, then review and merge the `feat/F008` pull request. Then F006: agree on the test runner with Nimat.
 
 ## Acceptance
 The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed
