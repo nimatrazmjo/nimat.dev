@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { getFeaturedResources, getResources } from "@/lib/resources";
-import { stubFetch } from "./stub-fetch";
+import { stubFetch } from "@/lib/testing/stub-fetch";
 
 const resource = {
   id: "a",
@@ -38,6 +38,8 @@ describe("getResources", () => {
     ["a topic without a title", { ...collection, topics: [{ id: "devops" }] }],
     ["a resource without a reason", { ...collection, resources: [{ ...resource, why: undefined }] }],
     ["featured as text", { ...collection, resources: [{ ...resource, featured: "yes" }] }],
+    ["no review date", { ...collection, lastReviewed: undefined }],
+    ["an http link", { ...collection, resources: [{ ...resource, url: "http://example.com" }] }],
     ["a javascript: link", { ...collection, resources: [{ ...resource, url: "javascript:alert(1)" }] }],
   ])("rejects %s", async (_name, body) => {
     serve(body);

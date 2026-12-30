@@ -14,10 +14,10 @@
 - **Git**: branch `feat/F006`
 
 ## Open blockers
-B001 lint debt, B002 no tests. The rest is smaller: `BLOCKERS.md`.
+B001 lint debt. The rest is smaller: `BLOCKERS.md`.
 
 ## Notes for the next agent
-- With no tests, the pre-commit gate checks almost nothing. Run `verify.sh` yourself.
+- The pre-commit gate runs the unit tests only. Run `verify.sh` for the e2e.
+- `next build` type-checks the tests too, so a type error in one fails the deploy.
 - Every edit pass also needs an entry and snapshots in `.history/` (`.history/README.md`).
-- F008 was built before F006, on Nimat's decision, so it has no automated tests. It is live; mark it
-  `COMPLETE` together with F006.
+- F008 is live and its tests came with F006; mark both `COMPLETE` after the merge.

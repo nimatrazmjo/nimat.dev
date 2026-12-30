@@ -8,11 +8,11 @@ Date: 2026-12-30
 ## 1. Scope & Acceptance Criteria
 - [ ] One command runs the full suite — `npm test`; in the Test row and B002 closed on `chore/harness-tests`, because
       the Commands table is harness machinery.
-- [ ] `getResources` — `tests/unit/resources.test.ts`
-- [ ] `fetchAllBlogs` — `tests/unit/articles.test.ts`, through the real parser of each source
-- [ ] e2e on fixed data — `tests/e2e/site.test.ts`
+- [ ] `getResources` — `src/lib/resources.test.ts`
+- [ ] `fetchAllBlogs` — `src/actions/articles/articles.test.ts`, through the real parser of each source
+- [ ] e2e on fixed data — `e2e/site.test.ts`
 - [ ] CI on every pull request — `.github/workflows/ci.yml`
-- [ ] For F008: `getGuides`, `getGuide` and `resolveGuideUrl` — `tests/unit/guides.test.ts`
+- [ ] For F008: `getGuides`, `getGuide` and `resolveGuideUrl` — `src/lib/guides.test.ts`
 
 ## 2. Edge cases & failure paths (from `verification/edge-cases.md`)
 - Empty: no resources, no guides, no articles -> unit tests
@@ -22,7 +22,8 @@ Date: 2026-12-30
 - N/A: concurrency, stale writes and permissions; the site is read-only here. The contact form isn't in scope.
 
 ## 3. E2E scenario(s)
-Build and start the real site on `tests/e2e/fixtures`, then request `/`, `/resources`, a guide, an unknown guide and the sitemap.
+Build and start the real site on `e2e/fixtures`, then request `/`, `/resources`, a guide, an unknown guide and the sitemap.
+Then restart it with the clock moved forward: new content shows up without a build, and an outage keeps the last good pages.
 
 ## 4. Plan (thinnest vertical slice)
 Vitest -> unit tests -> e2e -> CI -> the Commands rows, in a second pull request.
@@ -31,6 +32,8 @@ Vitest -> unit tests -> e2e -> CI -> the Commands rows, in a second pull request
 Lint debt (F007), the contact form (B004), tests in a browser.
 
 ## 6. Budget & fit
+- Expected diff: about 12 files, 500 lines without the lockfile; no production code.
+- Neighbors matched: none, these are the first tests; layout as in `rules/conventions.md`.
 - New dependency: `vitest` (dev only), approved by Nimat.
 
 ## 7. Risks

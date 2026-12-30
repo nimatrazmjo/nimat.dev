@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import fetchAllBlogs from "@/actions/articles/articles";
-import { stubFetch } from "./stub-fetch";
+import { stubFetch } from "@/lib/testing/stub-fetch";
 
 const substack = () =>
   Response.json({
@@ -12,7 +12,7 @@ const substack = () =>
         pubDate: "2026-01-03 10:00:00",
         description: "<p>Hello</p>",
         content: '<img src="https://example.com/s.png">',
-        categories: [],
+        categories: ["devops"],
       },
     ],
   });
@@ -24,8 +24,8 @@ const medium = () =>
         title: "Medium post",
         link: "https://medium.com/@nimatrazmjo/medium-post",
         pubDate: "2026-01-01 10:00:00",
-        description: "<p>Hello</p>",
-        content: "",
+        description: `<p>Hello</p>${" word".repeat(250)}`,
+        content: '<img alt="" src="https://cdn-images-1.medium.com/m.png">',
         categories: ["aws"],
       },
       { title: "No date", link: "https://medium.com/@nimatrazmjo/no-date", pubDate: "soon" },
@@ -75,6 +75,42 @@ describe("fetchAllBlogs", () => {
       coverImage: "https://example.com/h.png",
       date: new Date("2026-01-02T10:00:00Z"),
       tags: ["Node.js", "Event Loop"],
+    });
+  });
+
+  it("reads each field of the Substack feed", async () => {
+    stubFetch(sources);
+    const { articles } = await fetchAllBlogs();
+    expect(articles.find(({ source }) => source === "substack")).toEqual({
+      id: "sub-post",
+      title: "Substack post",
+      brief: "Hello",
+      excerpt: "Hello",
+      url: "https://nimatrazmjo.substack.com/p/sub-post",
+      coverImage: "https://example.com/s.png",
+      date: new Date("2026-01-03 10:00:00"),
+      tags: ["devops"],
+      source: "substack",
+      readingTime: null,
+      status: "PUBLISHED",
+    });
+  });
+
+  it("reads each field of the Medium feed", async () => {
+    stubFetch(sources);
+    const { articles } = await fetchAllBlogs();
+    expect(articles.find(({ source }) => source === "medium")).toEqual({
+      id: "medium-post",
+      title: "Medium post",
+      brief: "Hello",
+      excerpt: "Hello",
+      url: "https://medium.com/@nimatrazmjo/medium-post",
+      coverImage: "https://cdn-images-1.medium.com/m.png",
+      date: new Date("2026-01-01 10:00:00"),
+      tags: ["aws"],
+      source: "medium",
+      readingTime: 2,
+      status: "PUBLISHED",
     });
   });
 
