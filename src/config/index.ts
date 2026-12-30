@@ -17,7 +17,7 @@ export const AVAILABILITY = "Available for consulting";
 /** What clients can ask for: the contact section and metadata keywords. */
 export const CAPABILITIES = [
   "Full Stack & Backend",
-  "Cloud & DevOps",
+  "DevOps on Azure & AWS",
   "Kubernetes & Terraform",
   "AI Tooling",
 ];

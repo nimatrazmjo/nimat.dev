@@ -3,11 +3,11 @@
 **Feature**: F009 — Redesign of all pages
 **Phase**: 02 — Safety net
 **Depends on**: F006
-**Status**: IN PROGRESS
+**Status**: IN REVIEW
 
 ## Exact next step
-Finish the design on `feat/F009` (worktree `.claude/worktrees/redesign`), merge `main` into it, run `verify.sh`, then show Nimat
-the screenshots before the Checker pass and the pull request.
+Nimat approved the design on 2026-12-30. Fix what the Checker finds on pull request #9, then ask Nimat to merge it: the merge
+puts the design live.
 
 ## Acceptance
 The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed

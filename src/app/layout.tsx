@@ -27,9 +27,8 @@ const atkinsonMono = Atkinson_Hyperlegible_Mono({
 const SITE_URL = "https://nimat.dev";
 const SITE_TITLE = `Nimat Razmjo | ${ROLE}`;
 const SITE_DESCRIPTION =
-  `${ROLE} with ${YEARS_EXPERIENCE} years building and operating production web services end to end — ` +
-  "React and Next.js front ends, Python/FastAPI and Node.js backends, and the cloud infrastructure under them. " +
-  "Available for consulting engagements.";
+  `${ROLE} with ${YEARS_EXPERIENCE} years of experience. I build and operate production web services end to end, ` +
+  "and work with Azure, AWS and Kubernetes. Available for consulting.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
