@@ -42,5 +42,17 @@
 - [x] No new runtime dependency, and the F006 tests pass unmodified.
 - [x] Nimat approved the design from screenshots or a preview.
 
+## F010 — Tools section, resource topics and a shorter article list
+**Status**: IN REVIEW
+**Depends on**: F009; learning-resources F006 merged first
+
+### Acceptance criteria
+- [ ] Home shows harness-bootstrap and agent-skills-kit after the projects, with a diagram, a guide link and a GitHub link each. Every claim is in the guides.
+- [ ] `/resources` has the new title and lead, a repo link per guide, a scope line per topic and entries easiest first; no empty topic.
+- [ ] Home shows 5 articles and a button for the rest. The search covers every article. Focus isn't lost and nothing jumps.
+- [ ] Lines are 2px around objects and controls, 1px between rows.
+- [ ] Data without `scope` still works. WCAG 2.2 AA; no sideways scroll at 320px.
+- [ ] Nimat approved the mockups and the wording.
+
 ## Phase completion criteria
 Every feature above is `COMPLETE` with evidence, and `sh .harness/scripts/verify.sh` is green.

@@ -1,7 +1,11 @@
 "use client"
 
+import * as React from "react"
+import { flushSync } from "react-dom"
+import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { SplitSection } from "@/components/ui/split-section"
+import { ARTICLES_SHOWN } from "@/config"
 import type { ArticleType } from "@/types/article.type"
 
 const SUBSTACK_URL = "https://nimatrazmjo.substack.com"
@@ -14,7 +18,7 @@ const SOURCE_NAMES: Record<string, string> = {
 function ArticleRow({ article }: { article: ArticleType }) {
   const date = new Date(article.date)
   return (
-    <li className="relative grid wrap-anywhere gap-x-10 gap-y-2 border-t-2 border-rule py-6 hover:border-text sm:grid-cols-[minmax(0,1fr)_8.5rem]">
+    <li className="relative grid wrap-anywhere gap-x-10 gap-y-2 border-t border-rule py-6 hover:border-text sm:grid-cols-[minmax(0,1fr)_8.5rem]">
       <div>
         <h3 className="text-display-sm">
           <a
@@ -58,6 +62,8 @@ function ArticleRow({ article }: { article: ArticleType }) {
 export function ArticlesLayout({
   articles,
   unavailable = articles.length === 0,
+  showAll = false,
+  onShowAll,
   search = "",
   onSearch,
   children,
@@ -65,10 +71,21 @@ export function ArticlesLayout({
   articles: ArticleType[]
   /** No source answered. An empty search result isn't that. */
   unavailable?: boolean
+  showAll?: boolean
+  onShowAll?: () => void
   search?: string
   onSearch?: (value: string) => void
   children?: React.ReactNode
 }) {
+  const list = React.useRef<HTMLUListElement>(null)
+  const shown = showAll ? articles : articles.slice(0, ARTICLES_SHOWN)
+
+  const handleShowAll = () => {
+    // The button goes away, so the focus moves to the first article it reveals.
+    flushSync(() => onShowAll?.())
+    list.current?.children[ARTICLES_SHOWN]?.querySelector("a")?.focus({ preventScroll: true })
+  }
+
   return (
     <SplitSection
       title="Engineering notes"
@@ -88,7 +105,7 @@ export function ArticlesLayout({
       }
     >
       {unavailable ? (
-        <p className="text-lead border-t-2 border-rule pt-6">
+        <p className="text-lead border-t border-rule pt-6">
           The articles can&apos;t be loaded right now. You can read them{" "}
           <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer" className="link">
             on Substack<span className="sr-only"> (opens in new tab)</span>
@@ -96,11 +113,18 @@ export function ArticlesLayout({
           .
         </p>
       ) : (
-        <ul>
-          {articles.map((article) => (
-            <ArticleRow key={`${article.source}-${article.id}`} article={article} />
-          ))}
-        </ul>
+        <>
+          <ul ref={list}>
+            {shown.map((article) => (
+              <ArticleRow key={`${article.source}-${article.id}`} article={article} />
+            ))}
+          </ul>
+          {shown.length < articles.length && (
+            <Button variant="secondary" onClick={handleShowAll} className="mt-4">
+              Show all {articles.length} articles
+            </Button>
+          )}
+        </>
       )}
       {children}
     </SplitSection>

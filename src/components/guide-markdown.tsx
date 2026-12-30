@@ -71,7 +71,7 @@ const components: Components = {
   th: ({ children }) => (
     <th className="border-b-2 border-ink py-2.5 pr-6 align-bottom font-display font-semibold">{children}</th>
   ),
-  td: ({ children }) => <td className="border-b-2 border-rule py-2.5 pr-6 align-top">{children}</td>,
+  td: ({ children }) => <td className="border-b border-rule py-2.5 pr-6 align-top">{children}</td>,
 };
 
 /** Raw HTML in the Markdown is shown as text, never rendered. */
@@ -129,7 +129,7 @@ export function GuideContents({ markdown }: { markdown: string }) {
   );
   return (
     <>
-      <details className="border-y-2 border-rule lg:hidden">
+      <details className="border-y border-rule lg:hidden">
         <summary className="min-h-11 cursor-pointer py-3 font-display font-semibold">
           On this page
         </summary>

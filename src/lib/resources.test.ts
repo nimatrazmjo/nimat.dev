@@ -16,7 +16,7 @@ const resource = {
 };
 const collection = {
   lastReviewed: "2026-12-30",
-  topics: [{ id: "devops", title: "DevOps" }],
+  topics: [{ id: "devops", title: "DevOps", scope: "Running things." }],
   resources: [resource],
 };
 const serve = (body: unknown) => stubFetch({ "resources.json": () => Response.json(body) });
@@ -25,6 +25,12 @@ describe("getResources", () => {
   it("returns valid data", async () => {
     serve(collection);
     expect(await getResources()).toEqual(collection);
+  });
+
+  it("accepts a topic without a scope", async () => {
+    const topics = [{ id: "devops", title: "DevOps" }];
+    serve({ ...collection, topics });
+    expect((await getResources()).topics).toEqual(topics);
   });
 
   it("accepts an empty list", async () => {
@@ -36,6 +42,7 @@ describe("getResources", () => {
     ["null", null],
     ["no topics", { ...collection, topics: undefined }],
     ["a topic without a title", { ...collection, topics: [{ id: "devops" }] }],
+    ["a scope that isn't text", { ...collection, topics: [{ id: "devops", title: "DevOps", scope: 1 }] }],
     ["a resource without a reason", { ...collection, resources: [{ ...resource, why: undefined }] }],
     ["featured as text", { ...collection, resources: [{ ...resource, featured: "yes" }] }],
     ["no review date", { ...collection, lastReviewed: undefined }],

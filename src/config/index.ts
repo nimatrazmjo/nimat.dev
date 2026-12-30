@@ -1,5 +1,6 @@
 export const AUTHORIZED_EMAIL = "nimatullah.razmjo@gmail.com";
-export const PER_PAGE = 10;
+/** Articles on the home page before "Show all". */
+export const ARTICLES_SHOWN = 5;
 
 /**
  * Professional identity, mirroring the GitHub profile headline. Single source for

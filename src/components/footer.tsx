@@ -60,7 +60,7 @@ export function Footer({ newsletter = true }: { newsletter?: boolean }) {
           ))}
         </ul>
       </nav>
-      <p className="text-meta border-t-2 border-rule pt-6 text-text-muted lg:col-span-12">
+      <p className="text-meta border-t border-rule pt-6 text-text-muted lg:col-span-12">
         © {new Date().getFullYear()} Nimat Razmjo. All rights reserved.
       </p>
     </SectionBand>

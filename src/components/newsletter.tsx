@@ -6,7 +6,7 @@ export function Newsletter() {
   return (
     <SectionBand id="newsletter" inner="pb-20 lg:pb-28">
       <SplitSection title="Get the next one by email">
-        <div className="border-t-2 border-rule pt-6">
+        <div className="border-t border-rule pt-6">
           <p className="max-w-[60ch]">
             Deep dives into cloud architecture, performance optimization, and modern web patterns,
             sent through Substack.

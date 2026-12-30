@@ -10,8 +10,8 @@ export function ResourcesTeaser({ featured }: { featured: Resource[] }) {
   return (
     <SectionBand id="resources" inner="pb-20 lg:pb-28">
       <SplitSection
-        title="What I learn from"
-        lead="Courses, books, docs and repos that helped me, with a note on why."
+        title="Courses, books and docs that helped me"
+        lead="Picks on AI, DevOps and how to learn, each with a note on why."
         aside={
           <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <Button asChild variant="secondary">

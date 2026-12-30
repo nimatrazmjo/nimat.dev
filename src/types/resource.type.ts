@@ -1,6 +1,8 @@
 export type ResourceTopic = {
   id: string;
   title: string;
+  /** What the topic covers, in one line. */
+  scope?: string;
 };
 
 export type Resource = {

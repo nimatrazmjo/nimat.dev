@@ -10,6 +10,7 @@ until the previous phase's completion criteria pass.
 ### In scope (current phase only)
 - F008 — Guide pages (cross-repo: the content is learning-resources F005)
 - F006 — Test suite and CI
+- F010 — Tools section, resource topics and a shorter article list (cross-repo: learning-resources F006)
 - F007 — Clear the lint debt and turn Lint on
 
 ### Off-limits until their phase (do NOT build now)

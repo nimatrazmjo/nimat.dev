@@ -12,11 +12,11 @@ export function Contact() {
             I take consulting engagements: backend and cloud architecture, migrations, or shipping a
             feature end to end. I&apos;m not looking for full-time roles.
           </p>
-          <ul className="mt-8 max-w-[50ch] border-b-2 border-panel-seam">
+          <ul className="mt-8 max-w-[50ch] border-b border-panel-seam">
             {CAPABILITIES.map((capability) => (
               <li
                 key={capability}
-                className="border-t-2 border-panel-seam py-2.5 font-display font-semibold"
+                className="border-t border-panel-seam py-2.5 font-display font-semibold"
               >
                 {capability}
               </li>

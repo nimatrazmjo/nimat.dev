@@ -20,6 +20,15 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-30 — F010 Tools section, resource topics and a shorter article list — in review
+Branch: `feat/F010`
+Evidence, from the running site in headless Chrome:
+  - `sh .harness/scripts/verify.sh` -> Typecheck, Test (full suite), Check boundaries and E2E ok; Lint n/a (B001)
+  - `/`, `/resources` and a guide at 320, 390, 768, 1024, 1440 and 1920px: no sideways scroll, no console errors
+  - articles: 5 of 15 shown; "Show all" moves the focus to article 6, which stays in view, without a jump; a search finds the oldest
+    article; clearing it goes back to 5
+  - separators against their background: enamel 1.77:1, panel 1.91:1, footer 2.73:1 (designer); controls keep 2px
+
 ## 2026-12-30 — F009 Redesign of all pages — COMPLETE
 PR: #9, merged as `d2c39bd`   CI: green
 Evidence, from the running site in headless Chrome:

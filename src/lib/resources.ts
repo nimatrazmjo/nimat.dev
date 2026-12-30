@@ -22,7 +22,10 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
 const isTopic = (value: unknown): value is ResourceTopic =>
-  isRecord(value) && typeof value.id === "string" && typeof value.title === "string";
+  isRecord(value) &&
+  typeof value.id === "string" &&
+  typeof value.title === "string" &&
+  (value.scope === undefined || typeof value.scope === "string");
 
 const isResource = (value: unknown): value is Resource =>
   isRecord(value) &&
