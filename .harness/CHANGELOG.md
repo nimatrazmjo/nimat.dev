@@ -20,8 +20,8 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-30 — F010 Tools section, resource topics and a shorter article list — in review
-Branch: `feat/F010`
+## 2026-12-30 — F010 Tools section, resource topics and a shorter article list — COMPLETE
+PR: #11, merged as `b07483a`   CI: green
 Evidence, from the running site in headless Chrome:
   - `sh .harness/scripts/verify.sh` -> Typecheck, Test (full suite), Check boundaries and E2E ok; Lint n/a (B001)
   - `/`, `/resources` and a guide at 320, 390, 768, 1024, 1440 and 1920px: no sideways scroll, no console errors
@@ -33,6 +33,10 @@ Evidence, from the running site in headless Chrome:
   - `src/components/articles-content.test.tsx`: five shown, "Show all", search by title and tag beyond the first five, no match, feeds down
 Evaluator round 1 (`22565bb`): acceptance=1 correctness=3 boundaries=5 modularity=5 evidence=3 simplicity=5 => avg 3.7, REVISE; its
   findings are fixed. "subagents" stays: the kit's README lists them, so the criterion now names the README too
+Evaluator round 2 (`13b2673`): acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=5 simplicity=5 => avg 4.8, PASS
+  - Nimat approved the mockups and the wording on 2026-12-30
+Proof: F010 PASS
+Notes: clicks and focus in the article list have no automated test (B006).
 
 ## 2026-12-30 — F009 Redesign of all pages — COMPLETE
 PR: #9, merged as `d2c39bd`   CI: green
