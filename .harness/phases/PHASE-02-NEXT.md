@@ -1,7 +1,7 @@
 # Phase 02 — Safety net
 
 ## F006 — Test suite and CI
-**Status**: NOT STARTED
+**Status**: IN REVIEW
 **Depends on**: none
 
 ### Acceptance criteria

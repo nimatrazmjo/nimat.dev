@@ -1,0 +1,55 @@
+# CHANGELOG — completed implementation, with evidence
+
+Newest first. One entry per feature that reached `COMPLETE`. An entry is not valid without
+reproducible evidence (see `verification/acceptance-evidence.md`). The `Proof:` line goes in with the commit
+that writes `COMPLETE` to `ROADMAP.md`, after the merge.
+
+## Template
+```
+## <YYYY-MM-DD> — <FID> <feature name> — COMPLETE
+Branch/commit: <branch> @ <sha>   PR: <url>   CI: <green + link>
+Evidence:
+  - <exact command> -> <result / test id / artifact path>
+  - full suite: <command> -> <N passed, 0 failed> (no regressions)
+  - e2e: <command> -> <scenarios passed / N-A not user-facing> (trace: .harness/evidence/<FID>/)
+  - edge cases: <the applicable edge-cases.md categories covered, by test>
+Evaluator: acceptance=_ correctness=_ boundaries=_ modularity=_ evidence=_ simplicity=_ => avg _._
+Proof: <FID> PASS
+Notes: <anything the next agent should know>
+```
+
+<!-- entries go below, newest first -->
+
+## 2026-12-30 — F008 Guide pages — merged, in review until tests exist (F006)
+PR: #2, merged as `45f6c4e`   CI: Vercel build green
+Evidence, with `GUIDES_BASE_URL` on a local copy of the guides:
+  - `sh .harness/scripts/verify.sh` -> Typecheck ok, Check boundaries ok; other rows n/a. `npm run build` ok
+  - both guides 200, unknown slug 404; images, sibling and other relative links resolve
+  - raw HTML shows as text; `javascript:` links get an empty href
+  - a guide added after the build shows up without a rebuild
+  - guides server stopped, 3 s revalidate: `/resources`, sitemap and guide pages keep their last good version
+  - live on nimat.dev: both guides, all 8 images, `/resources` and sitemap 200; unknown slug 404
+  - no e2e: the repo has no runner yet (F006)
+Evaluator round 1: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 4.2, PASS
+Evaluator round 2: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=4 simplicity=5 => avg 4.5, PASS
+Notes: the outage criterion first asked for a page without guides; it now asks for the last good version.
+
+## 2026-12-30 — F005 Learning resources page and home teaser — COMPLETE
+Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/lib/resources.ts`, `src/app/resources/page.tsx`
+Proof: F005 ADOPTED
+
+## 2026-12-30 — F004 SEO metadata, sitemap and robots — COMPLETE
+Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/app/layout.tsx`, `src/app/sitemap.ts`, `src/app/robots.ts`
+Proof: F004 ADOPTED
+
+## 2026-12-30 — F003 Contact form by email — COMPLETE
+Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/actions/contact.ts`
+Proof: F003 ADOPTED
+
+## 2026-12-30 — F002 Articles from Substack, Hashnode and Medium — COMPLETE
+Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/actions/articles/articles.ts`
+Proof: F002 ADOPTED
+
+## 2026-12-30 — F001 Portfolio home page — COMPLETE
+Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/app/page.tsx`
+Proof: F001 ADOPTED

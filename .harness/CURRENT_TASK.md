@@ -1,13 +1,13 @@
 # CURRENT TASK
 
-**Feature**: F008 — Guide pages
+**Feature**: F006 — Test suite and CI
 **Phase**: 02 — Safety net
-**Depends on**: F005, learning-resources F005
+**Depends on**: none
 **Status**: IN REVIEW
 
 ## Exact next step
-F008 is merged, live and passed its review, but the commit gate needs a test suite before it can be `COMPLETE`.
-So F006 is next: agree on the test runner with Nimat, then cover `getGuides` and `resolveGuideUrl` too.
+Merge the `feat/F006` pull request, then `chore/harness-tests`, which puts the commands in the Test and E2E rows. With both
+on `main` and `verify.sh` green, mark F006 and F008 `COMPLETE`.
 
 ## Acceptance
 The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed

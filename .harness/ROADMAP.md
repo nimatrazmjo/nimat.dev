@@ -18,7 +18,7 @@ branch. A later phase starts only when the completion criteria of the current on
 
 ## Phase 02 — Safety net
 - [ ] **F008** — Guides at `/resources/guides/<slug>` — `deps: F005`, learning-resources F005 — `IN REVIEW`
-- [ ] **F006** — Test suite and CI — `deps: none` — `NOT STARTED`
+- [ ] **F006** — Test suite and CI — `deps: none` — `IN REVIEW`
 - [ ] **F007** — Clear the lint debt and turn Lint on — `deps: F006` — `NOT STARTED`
 
 ## Build order
