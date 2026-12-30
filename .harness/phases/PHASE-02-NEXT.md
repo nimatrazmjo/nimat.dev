@@ -47,7 +47,7 @@
 **Depends on**: F009; learning-resources F006 merged first
 
 ### Acceptance criteria
-- [ ] Home shows harness-bootstrap and agent-skills-kit after the projects, with a diagram, a guide link and a GitHub link each. Every claim is in the guides.
+- [ ] Home shows harness-bootstrap and agent-skills-kit after the projects, with a diagram, a guide link and a GitHub link each. Every claim is in the guides or the tool's README.
 - [ ] `/resources` has the new title and lead, a repo link per guide, a scope line per topic and entries easiest first; no empty topic.
 - [ ] Home shows 5 articles and a button for the rest. The search covers every article. Focus isn't lost and nothing jumps.
 - [ ] Lines are 2px around objects and controls, 1px between rows.

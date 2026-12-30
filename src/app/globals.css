@@ -78,8 +78,7 @@
 
 @layer base {
   html {
-    /* Anchors jump. A smooth scroll to a later section passes the article loader, which then grows
-       the page and pushes the target away. The padding is the height of the sticky header. */
+    /* The height of the sticky header, for anchors. */
     scroll-padding-top: 76px;
   }
   body {

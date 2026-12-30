@@ -9,6 +9,7 @@ import type { ArticleType } from "@/types/article.type"
 export function ArticlesContent({ articles }: { articles: ArticleType[] }) {
   const [search, setSearch] = useQueryState("q", { defaultValue: "" })
   const [showAll, setShowAll] = React.useState(false)
+  const searchRef = React.useRef<HTMLInputElement>(null)
 
   const query = search.toLowerCase()
   const matches = articles.filter(
@@ -24,6 +25,7 @@ export function ArticlesContent({ articles }: { articles: ArticleType[] }) {
       onShowAll={() => setShowAll(true)}
       search={search}
       onSearch={setSearch}
+      searchRef={searchRef}
     >
       <p role="status" className="sr-only">
         {search && articles.length > 0 && `${matches.length} ${matches.length === 1 ? "article matches" : "articles match"}`}
@@ -31,7 +33,15 @@ export function ArticlesContent({ articles }: { articles: ArticleType[] }) {
       {articles.length > 0 && matches.length === 0 && (
         <div className="border-t border-rule pt-6">
           <p>No articles match &quot;{search}&quot;.</p>
-          <Button variant="secondary" onClick={() => setSearch("")} className="mt-5">
+          <Button
+            variant="secondary"
+            onClick={() => {
+              setSearch("")
+              // This button goes away with the message.
+              searchRef.current?.focus({ preventScroll: true })
+            }}
+            className="mt-5"
+          >
             Clear search
           </Button>
         </div>

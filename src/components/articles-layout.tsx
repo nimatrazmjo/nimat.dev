@@ -66,6 +66,7 @@ export function ArticlesLayout({
   onShowAll,
   search = "",
   onSearch,
+  searchRef,
   children,
 }: {
   articles: ArticleType[]
@@ -75,6 +76,7 @@ export function ArticlesLayout({
   onShowAll?: () => void
   search?: string
   onSearch?: (value: string) => void
+  searchRef?: React.Ref<HTMLInputElement>
   children?: React.ReactNode
 }) {
   const list = React.useRef<HTMLUListElement>(null)
@@ -93,6 +95,7 @@ export function ArticlesLayout({
       aside={
         !unavailable && (
           <Input
+            ref={searchRef}
             type="search"
             value={search}
             onChange={(event) => onSearch?.(event.target.value)}
@@ -113,7 +116,8 @@ export function ArticlesLayout({
           .
         </p>
       ) : (
-        <>
+        // A search shortens the list. A screen of height keeps what follows from jumping up.
+        <div className="min-h-svh">
           <ul ref={list}>
             {shown.map((article) => (
               <ArticleRow key={`${article.source}-${article.id}`} article={article} />
@@ -124,9 +128,9 @@ export function ArticlesLayout({
               Show all {articles.length} articles
             </Button>
           )}
-        </>
+          {children}
+        </div>
       )}
-      {children}
     </SplitSection>
   )
 }

@@ -134,7 +134,7 @@ it("lists resources by topic, easiest first, and the guides", async () => {
   expect(body.indexOf("Fixture Course")).toBeLessThan(body.indexOf("Fixture Hard Book"));
   expect(body).toContain('href="https://example.com/course"');
   expect(body).toContain('href="/resources/guides/demo-guide"');
-  expect(body).toContain('href="https://github.com/nimatrazmjo/learning-resources"');
+  expect(body).toContain('href="https://github.com/example/demo-repo"');
   expect(body).not.toContain("Topic Without Resources");
 });
 
