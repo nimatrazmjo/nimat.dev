@@ -20,6 +20,15 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-30 — F008 Guide pages — in review, PR #2
+Evidence, with `GUIDES_BASE_URL` on a local copy of the guides:
+  - `sh .harness/scripts/verify.sh` -> Typecheck ok, Check boundaries ok; other rows n/a. `npm run build` ok
+  - both guides 200, unknown slug 404; images, sibling and other relative links resolve
+  - raw HTML shows as text; `javascript:` links get an empty href
+  - a guide added after the build shows up without a rebuild
+  - no e2e: the repo has no runner yet (F006)
+Evaluator round 1: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 4.2, PASS
+
 ## 2026-12-30 — F005 Learning resources page and home teaser — COMPLETE
 Evidence: adopted (pre-harness); no suite existed; typecheck and `npm run build` green. Code: `src/lib/resources.ts`, `src/app/resources/page.tsx`
 Proof: F005 ADOPTED

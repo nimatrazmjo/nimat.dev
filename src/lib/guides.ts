@@ -41,16 +41,6 @@ export async function getGuides(): Promise<Guide[]> {
   return guides;
 }
 
-/** For pages where guides are an extra: empty on failure, so the page still renders. */
-export async function getGuidesOrEmpty(): Promise<Guide[]> {
-  try {
-    return await getGuides();
-  } catch (error) {
-    console.error("Error fetching guides:", error);
-    return [];
-  }
-}
-
 /** Null when the slug isn't in the index. Throws when the guide can't be fetched. */
 export async function getGuide(slug: string): Promise<(Guide & { markdown: string }) | null> {
   const guide = (await getGuides()).find((item) => item.slug === slug);

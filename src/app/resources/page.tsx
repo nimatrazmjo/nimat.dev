@@ -6,7 +6,7 @@ import { ResourceCard } from "@/components/resource-card";
 import { Card } from "@/components/ui/card";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionBand } from "@/components/ui/section-band";
-import { getGuidesOrEmpty } from "@/lib/guides";
+import { getGuides } from "@/lib/guides";
 import { getResources, RESOURCES_REPO_URL } from "@/lib/resources";
 
 export const revalidate = 3600;
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 export default async function ResourcesPage() {
   const [{ lastReviewed, topics, resources }, guides] = await Promise.all([
     getResources(),
-    getGuidesOrEmpty(),
+    getGuides(),
   ]);
 
   const groups = topics

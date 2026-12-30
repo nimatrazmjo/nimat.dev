@@ -8,8 +8,8 @@ Closest to archetype A, without API and database. `app` (routes) -> `components`
 (all external data) -> `config` and `types`, which depend on nothing.
 
 - Pages are static and revalidate hourly, so a push to `learning-resources` shows up here without a deploy.
-- The two readers of external data fail in opposite ways, on purpose: `getResources` throws, so ISR keeps the
-  last good `/resources`; `getFeaturedResources` returns nothing, so the home page still renders
+- The readers of external data fail in two ways, on purpose: `getResources` and `getGuides` throw, so ISR keeps
+  the last good `/resources`, guide pages and sitemap; `getFeaturedResources` returns nothing, so the home page still renders
   (`src/lib/resources.ts`).
 - One failing article source doesn't break the others (`src/actions/articles/articles.ts:26`).
 - The home teaser is optional, so `src/app/page.tsx` passes section numbers and tones down.

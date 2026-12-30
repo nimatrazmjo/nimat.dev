@@ -1,24 +1,22 @@
 import type { MetadataRoute } from "next";
 
-import { getGuidesOrEmpty } from "@/lib/guides";
+import { getGuides } from "@/lib/guides";
 
 export const revalidate = 3600;
 
 const SITE_URL = "https://nimat.dev";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const guides = await getGuidesOrEmpty();
+  const guides = await getGuides();
 
   return [
     {
       url: SITE_URL,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
       url: `${SITE_URL}/resources`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8,
     },

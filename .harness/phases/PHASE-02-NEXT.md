@@ -27,7 +27,7 @@
 ### Acceptance criteria
 - [ ] `/resources/guides/<slug>` renders the Markdown of each guide in the index; an unknown slug is a 404.
 - [ ] Relative images, links between guides and other relative links resolve. Raw HTML isn't rendered.
-- [ ] `/resources` lists the guides, also with no resources, and still renders when the index is down.
+- [ ] `/resources` lists the guides, also with no resources, and keeps its last good version when the index is down.
 - [ ] Canonical URL and metadata per guide; the sitemap lists each one.
 - [ ] A new guide shows up without a deploy.
 
