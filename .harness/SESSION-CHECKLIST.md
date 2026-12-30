@@ -24,7 +24,7 @@ Typecheck to seconds: they run while you work.
 | Dev server | `npm run dev` |
 | Build | `npm run build` (needs network: it fetches articles and resources) |
 | Typecheck | `npx --no-install tsc --noEmit` |
-| Lint | n/a (off since adoption: `npm run lint` has 7 old errors, B001 in BLOCKERS.md) |
+| Lint | `npm run lint` |
 | Fix lint | n/a |
 | Test (one file) | `npm test -- <path>` |
 | Test (full suite) | `npm test` |
