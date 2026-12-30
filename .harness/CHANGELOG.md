@@ -36,7 +36,7 @@ Evaluator round 1 (`22565bb`): acceptance=1 correctness=3 boundaries=5 modularit
 Evaluator round 2 (`13b2673`): acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=5 simplicity=5 => avg 4.8, PASS
   - Nimat approved the mockups and the wording on 2026-12-30
 Proof: F010 PASS
-Notes: clicks and focus in the article list have no automated test (B005).
+Notes: clicks and focus in the article list have no automated test (B006).
 
 ## 2026-12-30 — F009 Redesign of all pages — COMPLETE
 PR: #9, merged as `d2c39bd`   CI: green

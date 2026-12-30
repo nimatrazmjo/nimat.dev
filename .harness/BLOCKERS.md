@@ -8,6 +8,7 @@ out-of-scope temptation (scope-guard) also lands here until it becomes a real RO
 (id | opened | feature | description | what would unblock it)
 B001 | 2026-12-30 | F007 | Lint is off: `npm run lint` has 7 errors (6 no-explicit-any, 1 prefer-const) in src/actions/articles/{articles,medium,substack}.ts. Nimat: don't fix now | F007
 B004 | 2026-12-30 | F003 | src/actions/contact.ts puts name, email and message into the HTML mail unescaped | escape them, with a test
+B006 | 2026-12-30 | F010 | Clicks and focus in the article list ("Show all", "Clear search") have no automated test; checked by hand in Chrome | a DOM test library, which is a new dev dependency: ask Nimat
 ```
 
 ## Resolved
