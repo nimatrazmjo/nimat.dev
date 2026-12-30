@@ -20,16 +20,19 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
-## 2026-12-30 — F006 Test suite and CI — in review
+## 2026-12-30 — F006 Test suite and CI — COMPLETE
+PR: #6 and #7, merged as `96d7e04` and `ff1bc7b`   CI: green, unit and e2e rows ran
 Evidence:
   - `npm test` -> 45 passed: `getResources`, `getFeaturedResources`, `getGuides`, `getGuide`, `resolveGuideUrl`, `fetchAllBlogs`
   - `npm run test:e2e` -> 7 passed, on a real build with fixed data: `/`, `/resources`, a guide, an unknown guide, the
     sitemap, new content after an hour without a build, and the last good pages while the guides are down
   - 12 bugs put into the code on purpose, one at a time: each turns `npm test` red; 6 more in the guide pages turn the e2e red
   - edge cases: empty, malformed and non-JSON data, unsafe links, an error status, one and all article sources down
-Evaluator: acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.5, PASS; its findings are fixed since
+Evaluator: acceptance=5 correctness=4 boundaries=5 modularity=5 evidence=4 simplicity=4 => avg 4.5, PASS
+Evaluator round 2: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=5 simplicity=5 => avg 4.7, PASS
+Proof: F006 PASS
 
-## 2026-12-30 — F008 Guide pages — merged, in review until tests exist (F006)
+## 2026-12-30 — F008 Guide pages — COMPLETE
 PR: #2, merged as `45f6c4e`   CI: Vercel build green
 Evidence, with `GUIDES_BASE_URL` on a local copy of the guides:
   - `sh .harness/scripts/verify.sh` -> Typecheck ok, Check boundaries ok; other rows n/a. `npm run build` ok
@@ -41,6 +44,9 @@ Evidence, with `GUIDES_BASE_URL` on a local copy of the guides:
   - no e2e: the repo has no runner yet (F006)
 Evaluator round 1: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 4.2, PASS
 Evaluator round 2: acceptance=5 correctness=3 boundaries=5 modularity=5 evidence=4 simplicity=5 => avg 4.5, PASS
+Tests: `src/lib/guides.test.ts` and `e2e/site.test.ts`. The outage test waits for the end of the refresh: 6 of 6 runs red
+  with the guides error swallowed on `/resources`, 6 of 6 green without.
+Proof: F008 PASS
 Notes: the outage criterion first asked for a page without guides; it now asks for the last good version.
 
 ## 2026-12-30 — F005 Learning resources page and home teaser — COMPLETE

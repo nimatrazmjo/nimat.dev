@@ -13,3 +13,4 @@ DEC-001 (2026-12-30): Guides render with `react-markdown`, `remark-gfm` and `reh
 DEC-002 (2026-12-30): F008 goes before F006. — Nimat's decision.
 DEC-003 (2026-12-30): Vitest 4 as the test runner, also for e2e, over real HTTP and without a browser. — Nimat chose Vitest;
   5 doesn't support Node 25, which Nimat's machine runs. The pages under test need no client code.
+DEC-004 (2026-12-30): F009, the redesign, goes before F007. — Nimat's decision; it rewrites components that F007 would lint.
