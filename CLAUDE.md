@@ -27,6 +27,9 @@ is individually caught so one failing source doesn't break the others. All actio
 `resources.json` from the public `nimatrazmjo/learning-resources` repo, revalidated hourly. Edit
 resources there, not here. Set `RESOURCES_DATA_URL` to use other data locally.
 
+**Guides** (`src/lib/guides.ts`): `/resources/guides/<slug>` renders Markdown from `guides/` in the
+same repo. Edit guides there. Set `GUIDES_BASE_URL` to read them from another branch or server.
+
 **Contact form** (`src/actions/contact.ts`): sends email via `nodemailer` using Gmail SMTP.
 Requires `GMAIL_USER` and `GMAIL_APP_PASSWORD` env vars (`.env`).
 

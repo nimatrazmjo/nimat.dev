@@ -3,8 +3,10 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { ResourceCard } from "@/components/resource-card";
+import { Card } from "@/components/ui/card";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { SectionBand } from "@/components/ui/section-band";
+import { getGuides } from "@/lib/guides";
 import { getResources, RESOURCES_REPO_URL } from "@/lib/resources";
 
 export const revalidate = 3600;
@@ -35,7 +37,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ResourcesPage() {
-  const { lastReviewed, topics, resources } = await getResources();
+  const [{ lastReviewed, topics, resources }, guides] = await Promise.all([
+    getResources(),
+    getGuides(),
+  ]);
 
   const groups = topics
     .map((topic) => ({
@@ -88,6 +93,36 @@ export default async function ResourcesPage() {
         </SectionBand>
 
         <SectionBand tone="light" inner="flex flex-col gap-20 py-[88px]">
+          {guides.length > 0 && (
+            <section aria-labelledby="guides">
+              <h2 id="guides" className="text-display-md mb-3 scroll-mt-28 text-band-ink">
+                My Guides
+              </h2>
+              <p className="text-lead mb-8 max-w-[600px] text-band-ink-muted">
+                Step-by-step guides to tools I built, with one example you can follow along.
+              </p>
+              <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+                {guides.map((guide) => (
+                  <Card
+                    key={guide.slug}
+                    className="card-hover block h-full rounded-[20px] rounded-l-[4px] border-border p-8 text-left brand-rule-left"
+                  >
+                    <h3 className="text-display-sm mb-3">
+                      <Link
+                        href={`/resources/guides/${guide.slug}`}
+                        className="!text-band-ink transition-colors hover:!text-brand-ink"
+                      >
+                        {guide.title}
+                      </Link>
+                    </h3>
+                    <p className="text-sm leading-relaxed text-band-ink-muted">
+                      {guide.description}
+                    </p>
+                  </Card>
+                ))}
+              </div>
+            </section>
+          )}
           {groups.length === 0 && (
             <p className="text-lead max-w-[600px] text-band-ink-muted">
               I&apos;m choosing the first picks now. Know a good one?{" "}
