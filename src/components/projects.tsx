@@ -11,12 +11,12 @@ type Project = {
   flow: FlowStage[]
 }
 
-// Reverse-chronological, mirroring the resume. Company names and role titles
-// match it exactly.
+// Reverse-chronological. Nimat confirmed the company names, role titles and figures; check with him
+// before changing one.
 const projects: Project[] = [
   {
     title: "Job-competency data pipeline",
-    role: "Senior Software Engineer, Korn Ferry",
+    role: "Senior Full-Stack Engineer, Korn Ferry",
     description:
       "Built a FastAPI pipeline that ingests job-competency data from a third-party vendor, reshapes it to internal spec, and routes it both to the application for display and to a machine-learning model as training data.",
     stack: ["FastAPI", "Python", "AWS"],
@@ -29,15 +29,15 @@ const projects: Project[] = [
   },
   {
     title: "Production performance optimization",
-    role: "Senior Software Engineer, Korn Ferry",
+    role: "Senior Full-Stack Engineer, Korn Ferry",
     description:
-      "Improved main-page performance through full-stack optimization: profiling hot paths, adding partial caching, refactoring backend logic, and denormalizing targeted stored procedures under production load.",
-    stack: ["NestJS", "MSSQL", "Angular", "Caching"],
+      "Cut job listing page load from 4+ seconds to under 500 ms by moving filtering and pagination from the client to the backend and adding a Redis cache. Separately sped up the main page with partial caching and denormalized stored procedures.",
+    stack: ["NestJS", "Redis", "MSSQL", "Angular"],
     flow: [
-      [{ label: "Main page" }],
-      [{ label: "Partial cache", built: true }],
-      [{ label: "Backend logic", built: true }],
-      [{ label: "Stored procedures", built: true }],
+      [{ label: "Job listing in 4+ s" }],
+      [{ label: "Backend filtering, pagination", built: true }],
+      [{ label: "Redis cache", built: true }],
+      [{ label: "Job listing under 500 ms" }],
     ],
   },
   {
