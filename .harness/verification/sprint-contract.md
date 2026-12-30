@@ -1,34 +1,30 @@
-# Sprint Contract — F010: Tools section, resource topics and a shorter article list
+# Sprint Contract — F007: Clear the lint debt and turn Lint on
 
-Feature: F010
+Feature: F007
 Phase: 02 — Safety net
-Depends on: F009; learning-resources F006
+Depends on: F006
 Date: 2026-12-30
 
 ## 1. Scope & Acceptance Criteria
-- [ ] Tools section — e2e: guide and GitHub link of each tool on `/`; screenshots at 390 and 1440px
-- [ ] `/resources` — e2e: scope line, easiest first, repo link, no empty topic
-- [ ] Five articles, "Show all", search over all — headless Chrome: counts, focus, scroll position, `?q=`
-- [ ] Line weights — `grep` for `border-*-2` on a rule; screenshots
-- [ ] Data without `scope` — `src/lib/resources.test.ts`
+- [ ] `npm run lint` has 0 errors, without a disabled rule
+- [ ] The Lint row runs it and B001 is closed — on `chore/harness-lint`, because the Commands table is harness machinery
+- [ ] Articles behave as before — `articles.test.ts` unmodified; old and new code compared on the live feeds
 
 ## 2. Edge cases & failure paths (from `verification/edge-cases.md`)
-- Empty: no picks -> e2e; no articles -> the unavailable message; five or fewer articles -> no button
-- Malformed: a scope that isn't text -> unit test
-- N/A: concurrency, permissions; the site is read-only here
+- Malformed or missing fields, one source down, all sources down -> the existing tests
+- N/A: concurrency, permissions
 
 ## 3. E2E scenario(s)
-As in F006, with a second, harder resource listed first in the fixture.
+The existing ones.
 
 ## 4. Plan (thinnest vertical slice)
-Topics in learning-resources -> tools section -> `/resources` -> articles -> line weights.
+One type for what a source returns, one for the rss2json answer; the three copies of the conversion become one.
 
 ## 5. Out of scope (parked, not built)
-The picks themselves (learning-resources F004), lint debt (F007), an articles page.
+Runtime validation of the feeds. A bad feed is caught per source, as before.
 
 ## 6. Budget & fit
-- New component: `src/components/tools.tsx`. No dependency.
-- Paging is removed from `fetchAllBlogs`, with its test: nothing uses it any more.
+Five source files, no dependency.
 
 ## 7. Risks
-- Old `resources.json` without `scope`: optional on the site.
+None beyond the article list.

@@ -20,6 +20,13 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-30 — F007 Clear the lint debt and turn Lint on — in review
+Branch: `feat/F007`, then `chore/harness-lint`
+Evidence:
+  - `npm run lint` -> no errors, no warnings, no disabled rule
+  - `npm test` -> 53 passed; `articles.test.ts` unchanged
+  - `fetchAllBlogs` from `main` and from the branch give the same articles on the live feeds
+
 ## 2026-12-30 — F010 Tools section, resource topics and a shorter article list — COMPLETE
 PR: #11, merged as `b07483a`   CI: green
 Evidence, from the running site in headless Chrome:

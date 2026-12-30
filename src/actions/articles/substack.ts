@@ -1,9 +1,9 @@
 "use server";
-import type { HashNode } from "@/types/hashnode.type";
+import type { Rss2Json, SourceArticle } from "@/types/source-article.type";
 
 export const substackBlogs = async (
   substackUsername: string
-): Promise<HashNode[]> => {
+): Promise<SourceArticle[]> => {
   const response = await fetch(
     `https://api.rss2json.com/v1/api.json?rss_url=https://${substackUsername}.substack.com/feed`,
     { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) }
@@ -13,10 +13,10 @@ export const substackBlogs = async (
     throw new Error(`Failed to fetch Substack feed: ${response.statusText}`);
   }
 
-  const data = await response.json();
+  const data: Rss2Json = await response.json();
 
   const formattedData =
-    data.items?.map((item: any) => {
+    data.items?.map((item) => {
       // Extract brief from description (Substack usually has content in description)
       let brief = "";
       if (item.description) {
@@ -38,16 +38,10 @@ export const substackBlogs = async (
         title: item.title,
         slug: item.guid?.split("/").pop() || "", // Extract slug from GUID
         brief: brief,
-        subtitle: item.description,
         url: item.link,
-        coverImage: {
-          url: coverImageUrl,
-        },
-        views: 0, // Substack RSS doesn't provide view count
+        coverImage: coverImageUrl,
         publishedAt: item.pubDate,
-        reactionCount: 0, // Substack RSS doesn't provide reaction count
         tags: item.categories || [],
-        content: item.content || item.description,
       };
     }) || [];
 

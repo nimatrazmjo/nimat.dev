@@ -1,14 +1,33 @@
-import { ArticleType } from "@/types/article.type";
+import type { ArticleType } from "@/types/article.type";
+import type { SourceArticle } from "@/types/source-article.type";
 import { hashNodeBlogs } from "@/actions/articles/hash-node";
 import { mediumBlogs } from "@/actions/articles/medium";
 import { calculateReadingTime } from "@/lib/utils/calculate-reading-time";
 import { substackBlogs } from "@/actions/articles/substack";
 
+const toArticle = (
+  article: SourceArticle,
+  source: string,
+  readingTime: number | null = null
+): ArticleType => ({
+  id: article.slug,
+  title: article.title,
+  excerpt: article.brief,
+  brief: article.brief,
+  coverImage: article.coverImage,
+  url: article.url,
+  date: new Date(article.publishedAt),
+  tags: article.tags,
+  source,
+  readingTime,
+  status: "PUBLISHED",
+});
+
 /** Every published article from all sources, newest first. */
 const fetchAllBlogs = async (): Promise<ArticleType[]> => {
   try {
     // Fetch all sources with individual error handling
-    const [substacks, hashnodeBlogsResult, mediums] = await Promise.all([
+    const [substacks, hashnodes, mediums] = await Promise.all([
       substackBlogs("nimatrazmjo").catch(err => {
         console.error("Error fetching Substack articles:", err);
         return [];
@@ -23,64 +42,13 @@ const fetchAllBlogs = async (): Promise<ArticleType[]> => {
       }),
     ]);
 
-    const hashnodeBlogs = hashnodeBlogsResult ?? [];
-
-    // Normalize the substack articles
-    const normalizedSubstackBlogs: ArticleType[] = (substacks ?? []).map(
-      (article: any) => ({
-        id: article.slug,
-        title: article.title,
-        excerpt: article.brief,
-        brief: article.brief,
-        coverImage: article?.coverImage?.url,
-        url: article.url,
-        date: new Date(article.publishedAt),
-        tags: article?.tags,
-        source: "substack",
-        readingTime: null,
-        status: "PUBLISHED",
-      })
-    );
-
-    // Normalize the articles structure
-    const normalizedHashnodeBlogs: ArticleType[] = (hashnodeBlogs ?? []).map(
-      (article: any) => ({
-        id: article.slug,
-        title: article.title,
-        excerpt: article.brief,
-        brief: article.brief,
-        coverImage: article?.coverImage?.url,
-        url: article.url,
-        date: new Date(article.publishedAt),
-        tags: article?.tags.map((tag: any) => tag.name),
-        source: "hashnode",
-        readingTime: null,
-        status: "PUBLISHED",
-      })
-    );
-
-    const normalizedMediumBlogs: ArticleType[] = (mediums ?? []).map(
-      (article: any) => ({
-        id: article.url.split("/").pop(),
-        title: article.title,
-        excerpt: article.brief,
-        brief: article.brief,
-        coverImage: article.coverImage?.url,
-        url: article.url,
-        date: new Date(article.publishedAt),
-        tags: article?.tags,
-        source: "medium",
-        readingTime: calculateReadingTime(article.content || ""),
-        status: "PUBLISHED",
-      })
-    );
-
-    // Combine all articles
     const allBlogs = [
-      ...normalizedSubstackBlogs,
-      ...normalizedHashnodeBlogs,
-      ...normalizedMediumBlogs,
-    ].filter(blog => blog.date && !isNaN(blog.date.getTime()));
+      ...substacks.map((article) => toArticle(article, "substack")),
+      ...hashnodes.map((article) => toArticle(article, "hashnode")),
+      ...mediums.map((article) =>
+        toArticle(article, "medium", calculateReadingTime(article.content ?? ""))
+      ),
+    ].filter(blog => !isNaN(blog.date.getTime()));
 
     // Sort all articles by date
     allBlogs.sort((a, b) => b.date.getTime() - a.date.getTime());

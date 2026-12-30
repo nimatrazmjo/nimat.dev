@@ -5,7 +5,7 @@
 
 ## Where we are
 - **Phase**: Phase 02 — Safety net
-- **Active feature**: F007 — Clear the lint debt and turn Lint on (NOT STARTED)
+- **Active feature**: F007 — Clear the lint debt and turn Lint on (IN REVIEW)
 - **Overall progress**: 9 / 10 features COMPLETE (90%), five of them adopted, not built under the loop
 
 ## Last verified
