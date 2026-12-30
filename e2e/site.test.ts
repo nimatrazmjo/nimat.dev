@@ -83,7 +83,8 @@ async function startSite(clockAhead = 0) {
 
 const open = async (path: string) => {
   const response = await fetch(siteUrl + path);
-  return { status: response.status, body: await response.text() };
+  const cache = response.headers.get("x-nextjs-cache");
+  return { status: response.status, cache, body: await response.text() };
 };
 
 beforeAll(async () => {
@@ -181,8 +182,12 @@ it("keeps the last good pages while the guides are down", async () => {
     const before = failures();
     await open(page);
     await vi.waitFor(() => expect(failures(), `${page} tried to refresh`).toBeGreaterThan(before), WAIT);
-    const { status, body } = await open(page);
-    expect(status, page).toBe(200);
-    expect(body, page).toContain("demo-guide");
+    // Next answers STALE until the refresh is over. Only then does the page show what a refresh left behind.
+    await vi.waitFor(async () => {
+      const { status, cache, body } = await open(page);
+      expect(cache, page).toBe("HIT");
+      expect(status, page).toBe(200);
+      expect(body, page).toContain("demo-guide");
+    }, WAIT);
   }
 }, 60_000);
