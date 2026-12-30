@@ -14,7 +14,7 @@ const SOURCE_NAMES: Record<string, string> = {
 function ArticleRow({ article }: { article: ArticleType }) {
   const date = new Date(article.date)
   return (
-    <li className="relative grid gap-x-10 gap-y-2 border-t-2 border-rule py-6 hover:border-text sm:grid-cols-[minmax(0,1fr)_8.5rem]">
+    <li className="relative grid wrap-anywhere gap-x-10 gap-y-2 border-t-2 border-rule py-6 hover:border-text sm:grid-cols-[minmax(0,1fr)_8.5rem]">
       <div>
         <h3 className="text-display-sm">
           <a
@@ -57,16 +57,18 @@ function ArticleRow({ article }: { article: ArticleType }) {
  */
 export function ArticlesLayout({
   articles,
+  unavailable = articles.length === 0,
   search = "",
   onSearch,
   children,
 }: {
   articles: ArticleType[]
+  /** No source answered. An empty search result isn't that. */
+  unavailable?: boolean
   search?: string
   onSearch?: (value: string) => void
   children?: React.ReactNode
 }) {
-  const unavailable = articles.length === 0 && !search
   return (
     <SplitSection
       title="Engineering notes"

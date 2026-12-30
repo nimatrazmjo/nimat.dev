@@ -21,6 +21,7 @@ export function ArticlesContent({ initialArticles, totalPages }: ArticlesContent
   const [hasMore, setHasMore] = React.useState(page < totalPages)
 
   const loaderRef = React.useRef<HTMLDivElement>(null)
+  const focusBelow = React.useRef<{ element: Element; top: number } | null>(null)
 
   const filteredArticles = articles.filter((article) =>
     article.title.toLowerCase().includes(search.toLowerCase()) ||
@@ -35,6 +36,14 @@ export function ArticlesContent({ initialArticles, totalPages }: ArticlesContent
       const nextPage = page + 1
       const result = await fetchAllBlogs({ page: nextPage })
 
+      // New articles push everything below them down. Remember where the focus was, to keep it in view.
+      const element = document.activeElement
+      const isBelow =
+        element &&
+        loaderRef.current &&
+        loaderRef.current.compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING
+      focusBelow.current = isBelow ? { element, top: element.getBoundingClientRect().top } : null
+
       setArticles(prev => [...prev, ...result.articles])
       setPage(nextPage)
       setHasMore(nextPage < result.totalPages)
@@ -44,6 +53,13 @@ export function ArticlesContent({ initialArticles, totalPages }: ArticlesContent
       setLoading(false)
     }
   }, [loading, hasMore, page])
+
+  React.useLayoutEffect(() => {
+    if (!focusBelow.current) return
+    const { element, top } = focusBelow.current
+    focusBelow.current = null
+    window.scrollBy(0, element.getBoundingClientRect().top - top)
+  }, [articles])
 
   React.useEffect(() => {
     const observer = new IntersectionObserver(
@@ -65,9 +81,13 @@ export function ArticlesContent({ initialArticles, totalPages }: ArticlesContent
   const matches = `${filteredArticles.length} ${filteredArticles.length === 1 ? "article matches" : "articles match"}`
 
   return (
-    <ArticlesLayout articles={filteredArticles} search={search} onSearch={setSearch}>
+    <ArticlesLayout
+      articles={filteredArticles}
+      unavailable={articles.length === 0}
+      search={search} onSearch={setSearch}
+    >
       <p role="status" className="sr-only">
-        {loading ? "Loading more articles" : search && matches}
+        {loading ? "Loading more articles" : search && articles.length > 0 && matches}
       </p>
       {articles.length > 0 && filteredArticles.length === 0 && (
         <div className="border-t-2 border-rule pt-6">

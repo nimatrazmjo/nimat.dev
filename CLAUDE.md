@@ -43,7 +43,7 @@ what the project's description says.
 
 **Path alias**: `@/*` → `src/*`.
 
-**Styling**: Tailwind CSS 4, light only. Colours, type scale and spacing are tokens in
+**Styling**: Tailwind CSS 4, light only. Colours and the type scale are tokens in
 `src/app/globals.css`; use them, not raw values. `cn()` in `src/lib/utils.ts` merges class names.
 
 **URL state**: `nuqs` (`NuqsAdapter` wraps the app in `src/app/layout.tsx`) for search-param-backed

@@ -78,13 +78,13 @@ export function Navbar() {
     >
       <Link
         href="/#home"
-        className="flex min-h-11 items-center gap-3 font-display text-[1.375rem] font-bold tracking-tight whitespace-nowrap"
+        className="flex min-h-11 items-center gap-3 font-display text-[1.375rem] font-bold leading-tight tracking-tight"
       >
         <LogoMark className="h-8" />
         Nimat Razmjo
       </Link>
 
-      <nav aria-label="Main" className="hidden items-center gap-5 font-display font-semibold md:flex lg:gap-8">
+      <nav aria-label="Main" className="hidden items-center gap-8 font-display font-semibold lg:flex">
         {links}
         <CalendarButton variant="secondary" className="min-h-11 px-5" />
       </nav>
@@ -92,7 +92,7 @@ export function Navbar() {
       <button
         ref={menuButton}
         type="button"
-        className="-mr-3 min-h-11 cursor-pointer px-3 font-display text-lg font-semibold md:hidden"
+        className="-mr-3 min-h-11 cursor-pointer px-3 font-display text-lg font-semibold lg:hidden"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-controls="mobile-menu"
@@ -104,7 +104,7 @@ export function Navbar() {
         id="mobile-menu"
         aria-label="Main"
         hidden={!isOpen}
-        className="absolute inset-x-0 top-full border-b-2 border-panel-seam bg-panel px-5 pt-2 pb-6 font-display text-xl font-semibold sm:px-8 md:hidden"
+        className="absolute inset-x-0 top-full border-b-2 border-panel-seam bg-panel px-5 pt-2 pb-6 font-display text-xl font-semibold sm:px-8 lg:hidden"
       >
         {links}
         <CalendarButton className="mt-4 w-full" />

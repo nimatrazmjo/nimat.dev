@@ -10,5 +10,5 @@ Nimat approved the design on 2026-12-30. Fix what the Checker finds on pull requ
 puts the design live.
 
 ## Acceptance
-The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed
-`verification/sprint-contract.md`.
+F009 in `phases/PHASE-02-NEXT.md`. No sprint contract: Nimat ordered the redesign directly, and
+`verification/sprint-contract.md` is still the one of F006.

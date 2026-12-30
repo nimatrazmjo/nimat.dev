@@ -6,7 +6,8 @@
  *   blue (flow-in)  what comes into a system
  *   ink             what Nimat built or changed
  *   red (flow-out)  what comes out
- * Don't use blue or red for anything else, or the diagrams stop being readable.
+ * Don't use blue or red for anything else, or the diagrams stop being readable. The one exception:
+ * a red border on a form error.
  */
 @theme inline {
   --color-*: initial;
@@ -88,9 +89,10 @@
     font-size: 1.0625rem;
     line-height: 1.6;
   }
+  /* The lamp yellow, because it shows on every band, ink included. */
   ::selection {
-    background: var(--ink);
-    color: var(--enamel);
+    background: var(--lamp);
+    color: var(--ink);
   }
   h1,
   h2,

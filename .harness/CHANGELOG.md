@@ -20,6 +20,19 @@ Notes: <anything the next agent should know>
 
 <!-- entries go below, newest first -->
 
+## 2026-12-30 — F009 Redesign of all pages — in review
+Branch: `feat/F009`   PR: #9   CI: green
+Evidence, from the running site in headless Chrome:
+  - `sh .harness/scripts/verify.sh` -> Typecheck, Test (full suite), Check boundaries and E2E ok; Lint n/a (B001). No test file changed
+  - `/`, `/resources`, a guide and the 404 at 320, 390, 768, 1024, 1440 and 1920px: no sideways scroll, also with WCAG 1.4.12 text
+    spacing and with a 140-character word in a resource
+  - contrast: text at least 4.89:1, diagram lines at least 3.62:1 (Checker)
+  - search, paging, newsletter, calendar link, contact form states, canonicals, JSON-LD, sitemap and revalidate as on `main` (Checker)
+  - home page JavaScript 164 KB, was 209 KB (Checker)
+  - article feeds down: a message with a link, also with `?q=`; focus in the newsletter field stays in view while articles load
+  - Nimat approved the design on 2026-12-30
+Evaluator round 1: acceptance=2 correctness=2 boundaries=5 modularity=5 evidence=3 simplicity=4 => avg 3.5, REVISE; its findings are fixed
+
 ## 2026-12-30 — F006 Test suite and CI — COMPLETE
 PR: #6 and #7, merged as `96d7e04` and `ff1bc7b`   CI: green, unit and e2e rows ran
 Evidence:

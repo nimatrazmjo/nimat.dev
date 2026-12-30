@@ -55,7 +55,7 @@ const components: Components = {
   pre: ({ children }) => (
     <pre
       tabIndex={0}
-      className="my-7 overflow-x-auto bg-ink px-5 py-5 font-mono text-[0.9375rem] leading-relaxed text-enamel focus-visible:outline-flow-in sm:px-6 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[1em]"
+      className="my-7 overflow-x-auto bg-ink px-5 py-5 font-mono text-[0.9375rem] leading-relaxed text-enamel sm:px-6 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-[1em]"
     >
       {children}
     </pre>
@@ -95,24 +95,32 @@ const contentsComponents: Components = {
     <li>
       <a
         href={`#${id}`}
-        className="flex min-h-11 items-center decoration-2 underline-offset-4 hover:underline"
+        className="block py-2.5 decoration-2 underline-offset-4 hover:underline"
       >
         {children}
       </a>
     </li>
   ),
+  // A link can't hold another link.
+  a: ({ children }) => children,
   code: ({ children }) => children,
 };
 
+/** Runs after rehype-slug, so repeated headings keep the ids they have in the guide. */
+const keepOnlyH2 = () => (tree: { children: { tagName?: string }[] }) => {
+  tree.children = tree.children.filter((node) => node.tagName === "h2");
+};
+
+const FENCED_CODE = /^(```|~~~)[^]*?^\1/gm;
+
 /** Links to the guide's h2 headings. Runs the same plugins as the guide, so the ids match. */
 export function GuideContents({ markdown }: { markdown: string }) {
-  if (!/^## /m.test(markdown)) return null;
+  if (!/^## /m.test(markdown.replace(FENCED_CODE, ""))) return null;
   const list = (
     <ul>
       <Markdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeSlug]}
-        allowedElements={["h2", "code"]}
+        rehypePlugins={[rehypeSlug, keepOnlyH2]}
         components={contentsComponents}
       >
         {markdown}
@@ -131,7 +139,7 @@ export function GuideContents({ markdown }: { markdown: string }) {
       </details>
       <nav
         aria-labelledby="contents"
-        className="hidden max-h-[calc(100svh-9rem)] self-start overflow-y-auto lg:sticky lg:top-28 lg:col-span-3 lg:block"
+        className="-m-2 hidden max-h-[calc(100svh-9rem)] self-start overflow-y-auto p-2 lg:sticky lg:top-28 lg:col-span-3 lg:block"
       >
         <p id="contents" className="mb-2 font-display font-semibold">
           On this page
