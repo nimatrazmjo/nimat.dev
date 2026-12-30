@@ -1,35 +1,21 @@
 "use server";
-import { HashNode } from "@/types/hashnode.type";
+import type { Rss2Json, SourceArticle } from "@/types/source-article.type";
 
-export const mediumBlogs = async (): Promise<HashNode[]> => {
+export const mediumBlogs = async (): Promise<SourceArticle[]> => {
   const response = await fetch(
     `https://api.rss2json.com/v1/api.json?rss_url=https://medium.com/feed/@nimatrazmjo`,
     { next: { revalidate: 3600 }, signal: AbortSignal.timeout(8000) }
   );
-  const data = await response.json();
-  const formatedData = data.items?.map((item: any) => {
-    const pMatch = item.description?.match(/<p>(.*?)<\/p>/);
-    let brief = pMatch ? pMatch[1]?.substring(0, 200) : "";
-    if (brief.length > 200) {
-      brief += "...";
-    }
+  const data: Rss2Json = await response.json();
 
-    const imgMatch = item.content?.match(/<img[^>]+src="([^">]+cdn-images[^">]+)"/);
-    const coverImageUrl = imgMatch ? imgMatch[1] : "";
-
-    return {
-      title: item.title,
-      brief: brief,
-      url: item.link,
-      coverImage: {
-        url: coverImageUrl,
-      },
-      views: item.views || 0,
-      publishedAt: item.pubDate,
-      reactionCount: item.reactions || 0,
-      tags: item.categories || [],
-      content: item.description || "",
-    };
-  });
-  return formatedData || [];
+  return (data.items ?? []).map((item) => ({
+    title: item.title,
+    slug: item.link.split("/").pop() ?? "",
+    brief: item.description?.match(/<p>(.*?)<\/p>/)?.[1].substring(0, 200) ?? "",
+    url: item.link,
+    coverImage: item.content?.match(/<img[^>]+src="([^">]+cdn-images[^">]+)"/)?.[1] ?? "",
+    publishedAt: item.pubDate,
+    tags: item.categories ?? [],
+    content: item.description ?? "",
+  }));
 };

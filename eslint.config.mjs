@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Pre-change file snapshots — archived copies, not live source.
     ".history/**",
+    // Checkouts of other branches.
+    ".claude/worktrees/**",
   ]),
 ]);
 

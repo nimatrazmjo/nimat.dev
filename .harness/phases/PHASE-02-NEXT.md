@@ -12,7 +12,7 @@
 - [x] CI runs `sh .harness/scripts/verify.sh` on every pull request.
 
 ## F007 — Clear the lint debt and turn Lint on
-**Status**: NOT STARTED
+**Status**: IN REVIEW
 **Depends on**: F006
 
 ### Acceptance criteria

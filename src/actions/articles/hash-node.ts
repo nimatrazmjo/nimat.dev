@@ -1,5 +1,5 @@
 "use server";
-import type { HashNode } from "@/types/hashnode.type";
+import type { SourceArticle } from "@/types/source-article.type";
 
 const FEED_URL = "https://razmjo.hashnode.dev/rss.xml";
 
@@ -11,7 +11,7 @@ const readTag = (item: string, tag: string): string =>
  * Reads the public RSS feed: Hashnode's GraphQL API needs a paid plan since May 2026.
  * Not through rss2json, like the other sources: it refuses several feeds at once.
  */
-export const hashNodeBlogs = async (): Promise<(HashNode & { tags: { name: string }[] })[]> => {
+export const hashNodeBlogs = async (): Promise<SourceArticle[]> => {
   const response = await fetch(FEED_URL, {
     next: { revalidate: 3600 },
     signal: AbortSignal.timeout(8000),
@@ -30,21 +30,14 @@ export const hashNodeBlogs = async (): Promise<(HashNode & { tags: { name: strin
 
   return items.map((item) => {
     const url = readTag(item, "link");
-    const brief = readTag(item, "description");
     return {
       title: readTag(item, "title"),
       slug: url.split("/").pop() ?? "",
-      brief,
-      subtitle: "",
+      brief: readTag(item, "description"),
       url,
-      coverImage: { url: /<enclosure[^>]+url="([^"]+)"/.exec(item)?.[1] ?? "" },
-      views: 0,
+      coverImage: /<enclosure[^>]+url="([^"]+)"/.exec(item)?.[1] ?? "",
       publishedAt: readTag(item, "pubDate"),
-      reactionCount: 0,
-      content: "",
-      tags: (item.match(/<category>[^]*?<\/category>/g) ?? []).map((tag) => ({
-        name: readTag(tag, "category"),
-      })),
+      tags: (item.match(/<category>[^]*?<\/category>/g) ?? []).map((tag) => readTag(tag, "category")),
     };
   });
 };
