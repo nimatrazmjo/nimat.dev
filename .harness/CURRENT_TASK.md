@@ -6,7 +6,8 @@
 **Status**: IN REVIEW
 
 ## Exact next step
-Merge the `feat/F008` pull request (learning-resources F005 is merged). Then F006: agree on the test runner with Nimat.
+F008 is merged, live and passed its review, but the commit gate needs a test suite before it can be `COMPLETE`.
+So F006 is next: agree on the test runner with Nimat, then cover `getGuides` and `resolveGuideUrl` too.
 
 ## Acceptance
 The feature's section in `phases/PHASE-02-NEXT.md`, mapped to checks in the signed
